@@ -23,10 +23,16 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const siteDescription =
+  "Kochuvila Solars provides reliable, high-performance rooftop solar, commercial solar, industrial arrays, and solar water heating solutions across Kerala. Sunlight today. Savings tomorrow.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.kochuvilasolars.com"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Kochuvila Solars — Clean Energy, Brighter Tomorrow",
-  description:
-    "Kochuvila Solars provides premium, reliable, high-performance solar solutions for homes, businesses, and industrial facilities. Sunlight today. Savings tomorrow.",
+  description: siteDescription,
   keywords: [
     "solar energy",
     "Kochuvila Solars",
@@ -44,9 +50,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Kochuvila Solars — Sunlight Today. Savings Tomorrow.",
-    description:
-      "Reliable, high-performance solar solutions for homes and businesses. Make the most of every sunny day.",
+    description: siteDescription,
+    url: "https://www.kochuvilasolars.com",
+    siteName: "Kochuvila Solars",
+    locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/logo/kochuvila-logo.png",
+        width: 1254,
+        height: 1254,
+        type: "image/png",
+        alt: "Kochuvila Solars Logo — Clean Energy, Brighter Tomorrow",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Kochuvila Solars — Sunlight Today. Savings Tomorrow.",
+    description: siteDescription,
+    images: ["/logo/kochuvila-logo.png"],
   },
 };
 
