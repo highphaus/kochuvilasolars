@@ -261,34 +261,21 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
     <section id="portfolio" className="py-14 sm:py-20 lg:py-28 bg-[#F5F9FD] border-t border-[#D8E7F3] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4 sm:gap-6">
-          <div>
-            <div className="text-[11px] sm:text-[12px] font-bold tracking-[0.18em] text-[#0F67B1] uppercase mb-2.5 sm:mb-3">
-              Proven Track Record
-            </div>
-            <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#0C233C] tracking-tight">
-              Solar Solutions in Action
-            </h2>
-            <p className="text-[14.5px] sm:text-[16px] text-[#4A657D] mt-2.5 sm:mt-3 max-w-xl">
-              Explore our real completed installations across residential homes, commercial
-              rooftops, and industrial plants. Built for maximum yield and longevity.
-            </p>
+        <div className="mb-6 sm:mb-8">
+          <div className="text-[11px] sm:text-[12px] font-bold tracking-[0.18em] text-[#0F67B1] uppercase mb-2.5 sm:mb-3">
+            Proven Track Record
           </div>
-
-          {/* Slide Counter */}
-          <div className="flex items-center self-start md:self-end">
-            <span className="text-xs font-mono font-semibold text-[#4A657D] bg-white px-3 py-1.5 rounded-full border border-[#D8E7F3] shadow-2xs">
-              <span className="text-[#0C233C] font-bold">
-                {String(currentIndex + 1).padStart(2, "0")}
-              </span>
-              {" / "}
-              <span>{String(filteredProjects.length).padStart(2, "0")}</span>
-            </span>
-          </div>
+          <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#0C233C] tracking-tight">
+            Solar Solutions in Action
+          </h2>
+          <p className="text-[14.5px] sm:text-[16px] text-[#4A657D] mt-2.5 sm:mt-3 max-w-xl">
+            Explore our real completed installations across residential homes, commercial
+            rooftops, and industrial plants. Built for maximum yield and longevity.
+          </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-6 sm:mb-8 relative z-10">
+        {/* Category Filter Pills — single horizontal row across all screens */}
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 mb-6 sm:mb-8 relative z-10 overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0 py-0.5 no-scrollbar">
           {[
             { id: "all", label: "All Projects" },
             { id: "residential", label: "Residential" },
@@ -300,7 +287,7 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
               key={btn.id}
               type="button"
               onClick={() => handleFilterChange(btn.id)}
-              className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer select-none active:scale-95 min-h-[38px] ${
+              className={`shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer select-none active:scale-95 min-h-[40px] ${
                 filter === btn.id
                   ? "bg-[#0F67B1] text-white shadow-sm ring-2 ring-[#0F67B1]/20"
                   : "bg-white text-[#4A657D] hover:text-[#0C233C] hover:bg-[#E6F1FC] border border-[#D8E7F3]"

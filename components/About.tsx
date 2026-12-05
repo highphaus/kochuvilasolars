@@ -55,20 +55,7 @@ export default function About({ onOpenQuote }: AboutProps) {
                 className="object-cover group-hover:scale-102 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102D46]/30 via-transparent to-transparent pointer-events-none" />
-
-              {/* Floating Engineering Excellence Badge */}
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-auto bg-white/95 backdrop-blur-md p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-[#D8E7F3] shadow-md flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#168052] shrink-0 animate-pulse" />
-                <div className="min-w-0">
-                  <div className="text-[10.5px] sm:text-xs uppercase tracking-wider font-bold text-[#58758E]">
-                    MNRE Certified
-                  </div>
-                  <div className="text-xs sm:text-sm font-bold text-[#163B5C] truncate sm:whitespace-normal">
-                    Strict Electrical Safety & IEC Standards
-                  </div>
-                </div>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#102D46]/15 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
 

@@ -69,20 +69,7 @@ export default function Hero({ onOpenQuote, onOpenVideo }: HeroProps) {
               />
 
               {/* Subtle gentle gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C233C]/45 via-transparent to-transparent pointer-events-none" />
-
-              {/* Floating verified badge in bottom left */}
-              <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 max-w-[calc(100%-24px)] bg-white/95 backdrop-blur-md px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-[#D8E7F3] shadow-sm flex items-center gap-2.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#168052] animate-pulse shrink-0" />
-                <div className="min-w-0">
-                  <div className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-[#4A657D] truncate">
-                    Solar Grid Connected
-                  </div>
-                  <div className="text-[11.5px] sm:text-[13px] font-bold text-[#0C233C] truncate">
-                    High Efficiency Tier-1 PV
-                  </div>
-                </div>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C233C]/20 via-transparent to-transparent pointer-events-none" />
             </div>
           </div>
 

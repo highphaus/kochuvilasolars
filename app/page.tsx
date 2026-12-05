@@ -9,6 +9,7 @@ import Portfolio from "@/components/Portfolio";
 import About from "@/components/About";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
+import BookingBanner from "@/components/BookingBanner";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import VideoModal from "@/components/VideoModal";
@@ -71,7 +72,10 @@ export default function HomePage() {
       {/* Testimonials */}
       <Testimonials />
 
-      {/* Contact Section with Office Location & Email Enquiry */}
+      {/* Consultation Booking CTA Section */}
+      <BookingBanner onOpenQuote={() => handleOpenQuote()} />
+
+      {/* Contact Section with Office Location & WhatsApp Enquiry */}
       <Contact initialData={initialContactData} />
 
       {/* Footer */}

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, Send, CheckCircle2, ShieldCheck } from "lucide-react";
+import { X, MessageSquare, ExternalLink, CheckCircle2, ShieldCheck } from "lucide-react";
+import { buildWhatsAppEnquiryUrl } from "@/lib/whatsapp";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -12,13 +13,12 @@ interface QuoteModalProps {
 export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
+  const [location, setLocation] = useState("");
   const [service, setService] = useState(presetService || "Residential Solar");
   const [monthlyBill, setMonthlyBill] = useState("₹5,000 - ₹10,000");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isDone, setIsDone] = useState(false);
+  const [waUrl, setWaUrl] = useState<string | null>(null);
 
-  // Sync presetService and lock body scroll while modal is open
+  // Sync presetService while modal is open
   useEffect(() => {
     if (presetService) {
       setService(presetService);
@@ -44,18 +44,22 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsDone(true);
-    }, 800);
+    const url = buildWhatsAppEnquiryUrl({
+      name,
+      phone,
+      location,
+      serviceType: service,
+      monthlyBill,
+    });
+    window.open(url, "_blank", "noopener,noreferrer");
+    setWaUrl(url);
   };
 
   const handleClose = () => {
-    setIsDone(false);
+    setWaUrl(null);
     setName("");
     setPhone("");
-    setEmail("");
+    setLocation("");
     onClose();
   };
 
@@ -77,8 +81,12 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
       <div className="relative z-10 w-full max-w-lg bg-white rounded-2xl sm:rounded-3xl border border-[#D8E7F3] shadow-2xl p-5 sm:p-7 md:p-8 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between pb-4 border-b border-[#D8E7F3]">
           <div>
-            <h3 className="font-display text-lg sm:text-xl font-bold text-[#0C233C]">Get a Free Solar Quote</h3>
-            <p className="text-xs text-[#4A657D]">Fast feasibility report & savings estimate</p>
+            <h3 className="font-display text-lg sm:text-xl font-bold text-[#0C233C]">
+              WhatsApp Solar Quote
+            </h3>
+            <p className="text-xs text-[#4A657D]">
+              Instant WhatsApp feasibility & free site survey enquiry
+            </p>
           </div>
 
           <button
@@ -90,20 +98,32 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
           </button>
         </div>
 
-        {isDone ? (
+        {waUrl ? (
           <div className="py-6 sm:py-8 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#E8F3EC] text-[#34815B] flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#E8F3EC] text-[#168052] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h4 className="text-lg sm:text-xl font-bold text-[#163B5C]">Quote Request Received!</h4>
+            <h4 className="text-lg sm:text-xl font-bold text-[#163B5C]">
+              WhatsApp Quote Ready!
+            </h4>
             <p className="text-xs sm:text-sm text-[#58758E] max-w-xs mx-auto leading-relaxed">
-              Thank you, <strong>{name}</strong>. Our solar engineer will review your details and
-              reach out at <strong>{phone}</strong> within 2 hours.
+              Thank you, <strong>{name}</strong>. Send the pre-filled message in WhatsApp to get
+              your quote for <strong>{service}</strong>.
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col xs:flex-row items-center justify-center gap-2.5">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#168052] hover:bg-[#126641] text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>Open WhatsApp</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
               <button
                 onClick={handleClose}
-                className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#2878B5] text-white text-xs sm:text-sm font-semibold hover:bg-[#1f659a] transition-colors cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 rounded-full border border-[#D8E7F3] text-[#163B5C] text-xs sm:text-sm font-semibold hover:bg-[#F0F8FF] transition-colors cursor-pointer"
               >
                 Close Window
               </button>
@@ -128,7 +148,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
             <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5">
-                  Phone Number *
+                  WhatsApp / Phone *
                 </label>
                 <input
                   type="tel"
@@ -142,14 +162,14 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
 
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5">
-                  Email Address *
+                  City / Location *
                 </label>
                 <input
-                  type="email"
+                  type="text"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="thomas@example.com"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="e.g. Trivandrum"
                   className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] outline-none text-base sm:text-xs text-[#163B5C] bg-[#F0F8FF]/30"
                 />
               </div>
@@ -193,17 +213,11 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
             <div className="pt-2">
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full min-h-[46px] py-3 px-6 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                className="w-full min-h-[46px] py-3 px-6 rounded-full bg-gradient-to-r from-[#168052] to-[#126641] hover:from-[#126641] hover:to-[#0E5133] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
               >
-                {isSubmitting ? (
-                  <span>Generating Proposal...</span>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Request Free Custom Quote</span>
-                  </>
-                )}
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>Send Enquiry on WhatsApp</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
               </button>
             </div>
 
