@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { X, Phone, Mail, MapPin, ArrowRight, ShieldCheck } from "lucide-react";
+import { X, Phone, Mail, MapPin, ArrowRight, ShieldCheck, MessageSquare } from "lucide-react";
 import Logo from "./Logo";
+import { CONTACT_INFO, DEFAULT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -88,32 +89,53 @@ export default function MobileMenu({ isOpen, onClose, onOpenQuote }: MobileMenuP
 
         {/* Bottom Contact / CTA */}
         <div className="pt-5 border-t border-[#D8E7F3] space-y-4">
-          <button
-            onClick={() => {
-              onClose();
-              onOpenQuote();
-            }}
-            className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[14px] font-semibold shadow-sm transition-all cursor-pointer"
-          >
-            <span>Get a Free Quote</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-col gap-2">
+            <button
+              onClick={() => {
+                onClose();
+                onOpenQuote();
+              }}
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[14px] font-semibold shadow-sm transition-all cursor-pointer"
+            >
+              <span>Get a Free Quote</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <a
+              href={DEFAULT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="w-full min-h-[44px] flex items-center justify-center gap-2 py-2.5 px-5 rounded-full bg-[#168052] hover:bg-[#126641] text-white text-[13.5px] font-semibold shadow-xs transition-all cursor-pointer"
+            >
+              <MessageSquare className="w-4 h-4 shrink-0" />
+              <span>WhatsApp Enquiry</span>
+            </a>
+          </div>
 
           {/* Quick contact details */}
-          <div className="space-y-2.5 pt-1 text-xs sm:text-sm text-[#4A657D]">
+          <div className="space-y-2 pt-1 text-xs sm:text-sm text-[#4A657D]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              <a
+                href={`tel:${CONTACT_INFO.primaryPhoneTel}`}
+                className="flex items-center gap-2 hover:text-[#0F67B1] transition-colors py-1 whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 text-[#0F67B1] shrink-0" />
+                <span>{CONTACT_INFO.primaryPhoneDisplay}</span>
+              </a>
+              <a
+                href={`tel:${CONTACT_INFO.secondaryPhoneTel}`}
+                className="flex items-center gap-2 hover:text-[#0F67B1] transition-colors py-1 whitespace-nowrap"
+              >
+                <span>/ {CONTACT_INFO.secondaryPhoneDisplay}</span>
+              </a>
+            </div>
             <a
-              href="tel:+919447012345"
-              className="flex items-center gap-2.5 hover:text-[#0F67B1] transition-colors py-1"
-            >
-              <Phone className="w-4 h-4 text-[#0F67B1] shrink-0" />
-              <span className="break-all">+91 94470 12345 / +91 471 2345678</span>
-            </a>
-            <a
-              href="mailto:enquiry@kochuvilasolars.com"
+              href={`mailto:${CONTACT_INFO.email}`}
               className="flex items-center gap-2.5 hover:text-[#0F67B1] transition-colors py-1"
             >
               <Mail className="w-4 h-4 text-[#0F67B1] shrink-0" />
-              <span className="break-all">enquiry@kochuvilasolars.com</span>
+              <span className="break-all">{CONTACT_INFO.email}</span>
             </a>
             <div className="flex items-start gap-2.5 py-1">
               <MapPin className="w-4 h-4 text-[#0F67B1] shrink-0 mt-0.5" />

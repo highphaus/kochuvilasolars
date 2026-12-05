@@ -13,7 +13,7 @@ import {
   ExternalLink,
   RotateCcw,
 } from "lucide-react";
-import { buildWhatsAppEnquiryUrl } from "@/lib/whatsapp";
+import { buildWhatsAppEnquiryUrl, CONTACT_INFO, DEFAULT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface InitialQuoteData {
   serviceTitle?: string;
@@ -159,50 +159,45 @@ export default function Contact({ initialData }: ContactProps) {
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
-                      Contact Numbers
+                      Contact & WhatsApp Numbers
                     </h4>
                     <div className="mt-1 space-y-1">
                       <div>
                         <a
-                          href="tel:+919447012345"
+                          href={`tel:${CONTACT_INFO.primaryPhoneTel}`}
                           className="text-xs sm:text-sm font-semibold text-[#163B5C] hover:text-[#2878B5] transition-colors py-0.5 inline-block"
                         >
-                          +91 94470 12345 (Sales & Surveys)
+                          {CONTACT_INFO.primaryPhoneDisplay} (Sales & WhatsApp)
                         </a>
                       </div>
                       <div>
                         <a
-                          href="tel:+914712345678"
+                          href={`tel:${CONTACT_INFO.secondaryPhoneTel}`}
                           className="text-xs sm:text-sm text-[#58758E] hover:text-[#2878B5] transition-colors py-0.5 inline-block"
                         >
-                          +91 471 2345678 (Support Desk)
+                          {CONTACT_INFO.secondaryPhoneDisplay} (Support & Surveys)
                         </a>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Email Inquiries */}
+                {/* Email Contact */}
                 <div className="flex items-start gap-3 sm:gap-3.5">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#2878B5]" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
-                      Email Enquiries
+                      Email Address
                     </h4>
-                    <div className="mt-1 space-y-1">
-                      <div>
-                        <a
-                          href="mailto:enquiry@kochuvilasolars.com"
-                          className="text-xs sm:text-sm font-semibold text-[#2878B5] hover:underline break-all"
-                        >
-                          enquiry@kochuvilasolars.com
-                        </a>
-                      </div>
-                      <div className="text-xs text-[#58758E] break-all">
-                        support@kochuvilasolars.com
-                      </div>
+                    <div className="mt-1">
+                      <a
+                        href={`mailto:${CONTACT_INFO.email}`}
+                        className="text-xs sm:text-sm font-semibold text-[#2878B5] hover:underline break-all py-0.5 inline-block"
+                      >
+                        {CONTACT_INFO.email}
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -225,17 +220,26 @@ export default function Contact({ initialData }: ContactProps) {
                 </div>
               </div>
 
-              {/* Direct WhatsApp Action */}
-              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#D8E7F3]">
+              {/* Direct WhatsApp Actions */}
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#D8E7F3] space-y-2.5">
                 <a
-                  href="https://wa.me/919447012345?text=Hello%20Kochuvila%20Solars,%20I%20would%20like%20to%20enquire%20about%20a%20solar%20installation."
+                  href={DEFAULT_WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full min-h-[44px] py-3 px-5 rounded-2xl bg-[#E8F3EC] hover:bg-[#d6ecdE] text-[#34815B] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full min-h-[44px] py-3 px-4 rounded-2xl bg-[#E8F3EC] hover:bg-[#d6ecdE] text-[#168052] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4 shrink-0" />
-                  <span>Chat Directly on WhatsApp</span>
+                  <span>WhatsApp Enquiry ({CONTACT_INFO.primaryPhoneDisplay})</span>
                   <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                </a>
+                <a
+                  href={`https://wa.me/${CONTACT_INFO.secondaryPhoneRaw}?text=${encodeURIComponent("Hello Kochuvila Solars! I would like to enquire about a solar installation.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[40px] py-2 px-4 rounded-xl bg-[#F5F9FD] hover:bg-[#E6F1FC] border border-[#D8E7F3] text-[#163B5C] font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-[#168052] shrink-0" />
+                  <span>Alternate WhatsApp ({CONTACT_INFO.secondaryPhoneDisplay})</span>
                 </a>
               </div>
             </div>

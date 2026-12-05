@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { Phone, Mail, MapPin, ArrowRight, ShieldCheck } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowRight, ShieldCheck, MessageSquare } from "lucide-react";
 import Logo from "./Logo";
+import { CONTACT_INFO, DEFAULT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface FooterProps {
   onOpenQuote?: () => void;
@@ -116,28 +117,48 @@ export default function Footer({ onOpenQuote }: FooterProps) {
                 <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
                 <span>Renewable Plaza, NH Bypass, Kerala</span>
               </div>
+              <div className="flex flex-wrap md:flex-col items-start gap-x-4 gap-y-2 text-xs sm:text-sm text-[#D6EAF8]/75">
+                <a
+                  href={`tel:${CONTACT_INFO.primaryPhoneTel}`}
+                  className="flex items-center gap-2 hover:text-white transition-colors py-0.5 whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                  <span>{CONTACT_INFO.primaryPhoneDisplay}</span>
+                </a>
+                <a
+                  href={`tel:${CONTACT_INFO.secondaryPhoneTel}`}
+                  className="flex items-center gap-2 hover:text-white transition-colors py-0.5 whitespace-nowrap"
+                >
+                  <Phone className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                  <span>{CONTACT_INFO.secondaryPhoneDisplay}</span>
+                </a>
+              </div>
               <a
-                href="tel:+919447012345"
-                className="flex items-center gap-2 hover:text-white transition-colors py-0.5 whitespace-nowrap"
-              >
-                <Phone className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>+91 94470 12345</span>
-              </a>
-              <a
-                href="mailto:enquiry@kochuvilasolars.com"
+                href={`mailto:${CONTACT_INFO.email}`}
                 className="flex items-center gap-2 hover:text-white transition-colors py-0.5 break-all"
               >
                 <Mail className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>enquiry@kochuvilasolars.com</span>
+                <span>{CONTACT_INFO.email}</span>
               </a>
-              <button
-                type="button"
-                onClick={handleBookClick}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-white transition-colors py-1 cursor-pointer whitespace-nowrap"
-              >
-                <span>Request Free Site Inspection</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <a
+                  href={DEFAULT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#34D399] hover:text-white transition-colors py-1 whitespace-nowrap"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleBookClick}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38BDF8] hover:text-white transition-colors py-1 cursor-pointer whitespace-nowrap"
+                >
+                  <span>Request Free Site Inspection</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
