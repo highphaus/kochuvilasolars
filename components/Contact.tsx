@@ -96,43 +96,43 @@ export default function Contact({ initialData }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-[#F0F8FF] border-t border-[#D8E7F3]">
+    <section id="contact" className="py-14 sm:py-20 lg:py-28 bg-[#F0F8FF] border-t border-[#D8E7F3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="text-[12px] font-bold tracking-[0.2em] text-[#2878B5] uppercase mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="text-[11px] sm:text-[12px] font-bold tracking-[0.18em] text-[#2878B5] uppercase mb-2.5 sm:mb-3">
             Get In Touch
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#163B5C] tracking-tight">
+          <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#163B5C] tracking-tight">
             Ready to Make the Switch to Solar?
           </h2>
-          <p className="text-[16px] text-[#58758E] mt-3">
+          <p className="text-[14.5px] sm:text-[16px] text-[#58758E] mt-2.5 sm:mt-3">
             Let's find the right solar solution for your home or business. Reach out to our technical
             consultants or visit our regional office.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Office Location, Contacts, and Map Card */}
           <div className="lg:col-span-5 space-y-6">
             {/* Office Info Card */}
-            <div className="bg-white rounded-3xl p-7 sm:p-8 border border-[#D8E7F3] shadow-sm">
-              <h3 className="text-xl font-bold text-[#163B5C] mb-6 flex items-center gap-2.5">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 border border-[#D8E7F3] shadow-sm">
+              <h3 className="text-lg sm:text-xl font-bold text-[#163B5C] mb-5 sm:mb-6 flex items-center gap-2.5">
                 <Building className="w-5 h-5 text-[#2878B5]" />
                 <span>Office Location & Contact</span>
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-5 sm:space-y-6">
                 {/* Physical Address */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="w-5 h-5 text-[#2878B5]" />
+                <div className="flex items-start gap-3 sm:gap-3.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#2878B5]" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
                       Main Office Address
                     </h4>
-                    <p className="text-sm text-[#58758E] mt-1 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#58758E] mt-1 leading-relaxed">
                       <strong>Kochuvila Solars Energy Hub</strong>
                       <br />
                       2nd Floor, Renewable Energy Plaza,
@@ -145,9 +145,9 @@ export default function Contact({ initialData }: ContactProps) {
                 </div>
 
                 {/* Contact Numbers */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
-                    <Phone className="w-5 h-5 text-[#2878B5]" />
+                <div className="flex items-start gap-3 sm:gap-3.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
+                    <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#2878B5]" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
@@ -157,17 +157,17 @@ export default function Contact({ initialData }: ContactProps) {
                       <div>
                         <a
                           href="tel:+919447012345"
-                          className="text-sm font-semibold text-[#163B5C] hover:text-[#2878B5] transition-colors"
+                          className="text-xs sm:text-sm font-semibold text-[#163B5C] hover:text-[#2878B5] transition-colors py-0.5 inline-block"
                         >
-                          +91 94470 12345 (Sales & Site Surveys)
+                          +91 94470 12345 (Sales & Surveys)
                         </a>
                       </div>
                       <div>
                         <a
                           href="tel:+914712345678"
-                          className="text-sm text-[#58758E] hover:text-[#2878B5] transition-colors"
+                          className="text-xs sm:text-sm text-[#58758E] hover:text-[#2878B5] transition-colors py-0.5 inline-block"
                         >
-                          +91 471 2345678 (Technical Support Desk)
+                          +91 471 2345678 (Support Desk)
                         </a>
                       </div>
                     </div>
@@ -175,9 +175,9 @@ export default function Contact({ initialData }: ContactProps) {
                 </div>
 
                 {/* Email Inquiries */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
-                    <Mail className="w-5 h-5 text-[#2878B5]" />
+                <div className="flex items-start gap-3 sm:gap-3.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-[#2878B5]" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
@@ -187,12 +187,12 @@ export default function Contact({ initialData }: ContactProps) {
                       <div>
                         <a
                           href="mailto:enquiry@kochuvilasolars.com"
-                          className="text-sm font-semibold text-[#2878B5] hover:underline"
+                          className="text-xs sm:text-sm font-semibold text-[#2878B5] hover:underline break-all"
                         >
                           enquiry@kochuvilasolars.com
                         </a>
                       </div>
-                      <div className="text-xs text-[#58758E]">
+                      <div className="text-xs text-[#58758E] break-all">
                         support@kochuvilasolars.com
                       </div>
                     </div>
@@ -200,15 +200,15 @@ export default function Contact({ initialData }: ContactProps) {
                 </div>
 
                 {/* Working Hours */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-5 h-5 text-[#2878B5]" />
+                <div className="flex items-start gap-3 sm:gap-3.5">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E4F2FC] flex items-center justify-center shrink-0 mt-0.5">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#2878B5]" />
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
                       Working Hours
                     </h4>
-                    <p className="text-sm text-[#58758E] mt-1 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#58758E] mt-1 leading-relaxed">
                       Monday – Saturday: <strong>8:30 AM – 6:30 PM</strong>
                       <br />
                       Sunday: <em>Emergency Technical On-Call</em>
@@ -218,22 +218,22 @@ export default function Contact({ initialData }: ContactProps) {
               </div>
 
               {/* Direct WhatsApp Action */}
-              <div className="mt-8 pt-6 border-t border-[#D8E7F3]">
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#D8E7F3]">
                 <a
                   href="https://wa.me/919447012345?text=Hello%20Kochuvila%20Solars,%20I%20would%20like%20to%20enquire%20about%20a%20solar%20installation."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-5 rounded-2xl bg-[#E8F3EC] hover:bg-[#d6ecdE] text-[#34815B] font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                  className="w-full min-h-[44px] py-3 px-5 rounded-2xl bg-[#E8F3EC] hover:bg-[#d6ecdE] text-[#34815B] font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4" />
+                  <MessageSquare className="w-4 h-4 shrink-0" />
                   <span>Chat Directly on WhatsApp</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
                 </a>
               </div>
             </div>
 
             {/* Stylized Map Card */}
-            <div className="bg-white rounded-3xl p-6 border border-[#D8E7F3] shadow-sm relative overflow-hidden">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-[#D8E7F3] shadow-sm relative overflow-hidden">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
                   Location Map & Directions
@@ -245,15 +245,15 @@ export default function Contact({ initialData }: ContactProps) {
               </div>
 
               {/* Map Canvas Graphic */}
-              <div className="relative h-44 rounded-2xl bg-gradient-to-br from-[#E4F2FC] to-[#D6EAF8] border border-[#D8E7F3] p-4 flex flex-col justify-between overflow-hidden">
+              <div className="relative h-36 sm:h-44 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#E4F2FC] to-[#D6EAF8] border border-[#D8E7F3] p-4 flex flex-col justify-between overflow-hidden">
                 {/* Decorative map grid lines */}
                 <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#2878B5_1px,transparent_1px)] [background-size:16px_16px]" />
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#163B5C] bg-white/90 px-2.5 py-1 rounded-lg shadow-2xs">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-[11px] xs:text-xs font-semibold text-[#163B5C] bg-white/90 px-2.5 py-1 rounded-lg shadow-2xs">
                     Trivandrum Bypass • NH 66
                   </span>
-                  <span className="text-[11px] font-medium text-[#58758E] bg-white/90 px-2 py-0.5 rounded-md">
+                  <span className="text-[10.5px] xs:text-[11px] font-medium text-[#58758E] bg-white/90 px-2 py-0.5 rounded-md">
                     2.4 km from Tech Hub
                   </span>
                 </div>
@@ -282,36 +282,36 @@ export default function Contact({ initialData }: ContactProps) {
 
           {/* Right Column: Full Email Enquiry & Free Quote Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-3xl p-7 sm:p-10 border border-[#D8E7F3] shadow-lg">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 border border-[#D8E7F3] shadow-lg">
               {submittedTicket ? (
                 /* Successful Submission Ticket State */
-                <div className="py-8 text-center space-y-6">
-                  <div className="w-16 h-16 rounded-full bg-[#E8F3EC] text-[#34815B] flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-9 h-9" />
+                <div className="py-6 sm:py-8 text-center space-y-5 sm:space-y-6">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#E8F3EC] text-[#34815B] flex items-center justify-center mx-auto">
+                    <CheckCircle2 className="w-8 h-8 sm:w-9 sm:h-9" />
                   </div>
 
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#34815B] bg-[#E8F3EC] px-3 py-1 rounded-full">
                       Enquiry Successfully Received
                     </span>
-                    <h3 className="text-2xl font-extrabold text-[#163B5C] mt-3">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#163B5C] mt-3">
                       Thank You, {submittedTicket.name}!
                     </h3>
-                    <p className="text-sm text-[#58758E] max-w-md mx-auto mt-2">
+                    <p className="text-xs sm:text-sm text-[#58758E] max-w-md mx-auto mt-2">
                       Your solar project enquiry has been registered directly with our engineering team.
                       A solar site engineer will call you shortly to discuss your custom proposal.
                     </p>
                   </div>
 
                   {/* Reference Ticket Card */}
-                  <div className="p-5 rounded-2xl bg-[#F0F8FF] border border-[#D8E7F3] text-left max-w-md mx-auto text-xs space-y-2">
+                  <div className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-[#F0F8FF] border border-[#D8E7F3] text-left max-w-md mx-auto text-xs space-y-2">
                     <div className="flex justify-between pb-2 border-b border-[#D8E7F3]">
                       <span className="text-[#58758E]">Reference Ticket ID:</span>
                       <strong className="text-[#2878B5] font-mono text-sm">{submittedTicket.id}</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#58758E]">Selected Service:</span>
-                      <span className="font-semibold text-[#163B5C]">{submittedTicket.serviceType}</span>
+                      <span className="font-semibold text-[#163B5C] truncate max-w-[200px]">{submittedTicket.serviceType}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-[#58758E]">Contact Registered:</span>
@@ -326,7 +326,7 @@ export default function Contact({ initialData }: ContactProps) {
                   <div className="pt-2">
                     <button
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#D8E7F3] text-xs font-semibold text-[#163B5C] hover:bg-[#F0F8FF] transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#D8E7F3] text-xs font-semibold text-[#163B5C] hover:bg-[#F0F8FF] transition-colors min-h-[42px] cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Submit Another Enquiry</span>
@@ -335,20 +335,20 @@ export default function Contact({ initialData }: ContactProps) {
                 </div>
               ) : (
                 /* Contact Form */
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-[#163B5C] tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#163B5C] tracking-tight">
                       Send an Email Enquiry or Request a Quote
                     </h3>
-                    <p className="text-sm text-[#58758E] mt-1">
+                    <p className="text-xs sm:text-sm text-[#58758E] mt-1">
                       Fill out your details below and we will send a tailored feasibility report.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {/* Full Name */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         Full Name *
                       </label>
                       <input
@@ -357,13 +357,13 @@ export default function Contact({ initialData }: ContactProps) {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Anand Varma"
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 min-h-[44px]"
                       />
                     </div>
 
                     {/* Phone Number */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         Phone / WhatsApp Number *
                       </label>
                       <input
@@ -372,15 +372,15 @@ export default function Contact({ initialData }: ContactProps) {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 min-h-[44px]"
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {/* Email Address */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         Email Address *
                       </label>
                       <input
@@ -389,19 +389,19 @@ export default function Contact({ initialData }: ContactProps) {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="anand@example.com"
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 min-h-[44px]"
                       />
                     </div>
 
                     {/* Service Type */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         System of Interest
                       </label>
                       <select
                         value={formData.serviceType}
                         onChange={(e) => setFormData({ ...formData, serviceType: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer min-h-[44px]"
                       >
                         <option value="Residential Solar">Residential Solar (Home / Villa)</option>
                         <option value="Commercial Solar">Commercial Rooftop (Offices / Retail)</option>
@@ -411,16 +411,16 @@ export default function Contact({ initialData }: ContactProps) {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     {/* Monthly Power Bill */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         Average Monthly Power Bill
                       </label>
                       <select
                         value={formData.monthlyBill}
                         onChange={(e) => setFormData({ ...formData, monthlyBill: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer min-h-[44px]"
                       >
                         <option value="Under ₹3,000">Under ₹3,000 / month</option>
                         <option value="₹3,000 - ₹6,000">₹3,000 - ₹6,000 / month</option>
@@ -433,13 +433,13 @@ export default function Contact({ initialData }: ContactProps) {
 
                     {/* Roof Type */}
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                      <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                         Rooftop / Installation Type
                       </label>
                       <select
                         value={formData.roofType}
                         onChange={(e) => setFormData({ ...formData, roofType: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer"
+                        className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer min-h-[44px]"
                       >
                         <option value="RCC Flat Concrete Roof">RCC Flat Concrete Roof</option>
                         <option value="Sloped Tile Roof">Sloped Tile Roof (Kerala Style)</option>
@@ -452,7 +452,7 @@ export default function Contact({ initialData }: ContactProps) {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-2">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#163B5C] mb-1.5 sm:mb-2">
                       Additional Details / Questions
                     </label>
                     <textarea
@@ -460,7 +460,7 @@ export default function Contact({ initialData }: ContactProps) {
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Share your rooftop area (sq ft), current power cuts, or specific expectations..."
-                      className="w-full px-4 py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 resize-none"
+                      className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 resize-none"
                     />
                   </div>
 
@@ -468,7 +468,7 @@ export default function Contact({ initialData }: ContactProps) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 px-8 rounded-full bg-[#2878B5] hover:bg-[#1f659a] text-white font-semibold text-[15px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                    className="w-full min-h-[48px] py-3.5 sm:py-4 px-6 sm:px-8 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white font-semibold text-sm sm:text-[15px] transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>
@@ -483,8 +483,8 @@ export default function Contact({ initialData }: ContactProps) {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-center gap-2 text-xs text-[#58758E] pt-1">
-                    <Shield className="w-3.5 h-3.5 text-[#34815B]" />
+                  <div className="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-[#58758E] pt-1 text-center">
+                    <Shield className="w-3.5 h-3.5 text-[#34815B] shrink-0" />
                     <span>Your contact details are kept strictly private. Zero spam guaranteed.</span>
                   </div>
                 </form>

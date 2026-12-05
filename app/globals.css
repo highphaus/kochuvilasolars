@@ -35,11 +35,23 @@
   --color-solar-amber: #F59E0B;
   --color-solar-amber-soft: #FEF3C7;
   --font-display: var(--font-display), var(--font-sans), sans-serif;
+  --breakpoint-xs: 23.4375rem;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: #F5F9FD;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -47,10 +59,37 @@ body {
   color: var(--navy);
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, .font-display {
+/* Prevent horizontal overflow on all screen sizes */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Smooth fluid headings */
+h1, h2, h3, h4, .font-display {
   font-family: var(--font-display, var(--font-sans)), -apple-system, BlinkMacSystemFont, sans-serif;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Ensure mobile form inputs don't trigger iOS Safari auto-zoom */
+@media screen and (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 /* Custom handwriting accent */

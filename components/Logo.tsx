@@ -13,10 +13,10 @@ export default function Logo({ className = "", variant = "default" }: LogoProps)
   const isLight = variant === "light";
 
   return (
-    <Link href="/" className={`inline-flex items-center gap-3 group ${className}`}>
-      {/* Brand Logo */}
+    <Link href="/" className={`inline-flex items-center gap-2 sm:gap-3 group shrink-0 ${className}`}>
+      {/* Brand Logo Mark */}
       <div
-        className={`relative w-10 h-10 flex items-center justify-center shrink-0 overflow-hidden rounded-lg ${
+        className={`relative w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center shrink-0 overflow-hidden rounded-lg ${
           isLight ? "bg-white p-0.5" : ""
         }`}
       >
@@ -35,14 +35,14 @@ export default function Logo({ className = "", variant = "default" }: LogoProps)
       {/* Typography: "Kochuvila" and "Solars" */}
       <div className="flex flex-col text-left leading-none">
         <span
-          className={`font-display text-[20px] font-bold tracking-tight ${
+          className={`font-display text-[17px] sm:text-[20px] font-bold tracking-tight transition-colors ${
             isLight ? "text-white" : "text-[#0C233C]"
           }`}
         >
           Kochuvila
         </span>
         <span
-          className={`text-[11.5px] font-semibold uppercase tracking-[0.18em] mt-0.5 ${
+          className={`text-[10px] sm:text-[11.5px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em] mt-0.5 sm:mt-1 ${
             isLight ? "text-[#93C5FD]" : "text-[#0F67B1]"
           }`}
         >

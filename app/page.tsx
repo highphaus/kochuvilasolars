@@ -6,7 +6,6 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import SolarHighlightBanner from "@/components/SolarHighlightBanner";
 import Portfolio from "@/components/Portfolio";
-import SolarCalculator from "@/components/SolarCalculator";
 import About from "@/components/About";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
@@ -34,21 +33,6 @@ export default function HomePage() {
     setIsQuoteModalOpen(true);
   };
 
-  // Handler when clicking "Claim Quote" from Solar Calculator
-  const handleCalculatorQuote = (details: {
-    bill: number;
-    kw: number;
-    savings: number;
-    type: string;
-  }) => {
-    setInitialContactData(details);
-    // Smoothly scroll to the Contact Section
-    const contactEl = document.getElementById("contact");
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   // Handler when clicking "Inquire About Similar Setup" from Portfolio
   const handlePortfolioQuote = (projectName?: string) => {
     setInitialContactData({ projectName });
@@ -59,7 +43,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#F0F8FF] text-[#102D46] selection:bg-[#2878B5] selection:text-white">
+    <main className="min-h-screen flex flex-col bg-[#F5F9FD] text-[#0C233C] selection:bg-[#0F67B1] selection:text-white w-full overflow-x-hidden">
       {/* Navigation Header */}
       <Header onOpenQuote={() => handleOpenQuote()} />
 
@@ -78,9 +62,6 @@ export default function HomePage() {
       {/* Solar Portfolio & Project Showcase */}
       <Portfolio onOpenQuote={handlePortfolioQuote} />
 
-      {/* Interactive Solar Savings & ROI Calculator */}
-      <SolarCalculator onOpenQuoteWithEstimate={handleCalculatorQuote} />
-
       {/* About Kochuvila Solars */}
       <About onOpenQuote={() => handleOpenQuote()} />
 
@@ -94,7 +75,7 @@ export default function HomePage() {
       <Contact initialData={initialContactData} />
 
       {/* Footer */}
-      <Footer />
+      <Footer onOpenQuote={() => handleOpenQuote()} />
 
       {/* Modals */}
       <QuoteModal

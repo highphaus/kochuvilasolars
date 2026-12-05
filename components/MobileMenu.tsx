@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
 import { X, Phone, Mail, MapPin, ArrowRight, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
 
@@ -12,17 +11,24 @@ interface MobileMenuProps {
 }
 
 export default function MobileMenu({ isOpen, onClose, onOpenQuote }: MobileMenuProps) {
-  // Prevent background scrolling when open
+  // Prevent background scrolling and handle Escape key
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === "Escape") {
+          onClose();
+        }
+      };
+      window.addEventListener("keydown", handleKeyDown);
+      return () => {
+        document.body.style.overflow = "unset";
+        window.removeEventListener("keydown", handleKeyDown);
+      };
     } else {
       document.body.style.overflow = "unset";
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -31,89 +37,93 @@ export default function MobileMenu({ isOpen, onClose, onOpenQuote }: MobileMenuP
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Portfolio Projects", href: "#portfolio" },
-    { label: "Savings Calculator", href: "#calculator" },
     { label: "Why Choose Us", href: "#why-us" },
     { label: "Contact & Enquiry", href: "#contact" },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div
+      className="fixed inset-0 z-50 flex justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+    >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#102D46]/40 backdrop-blur-sm transition-opacity duration-300"
+        className="fixed inset-0 bg-[#0C233C]/60 backdrop-blur-xs transition-opacity duration-300"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Menu Drawer */}
-      <div className="relative z-10 w-full max-w-sm bg-[#FFFFFF] h-full shadow-2xl flex flex-col justify-between border-l border-[#D8E7F3] p-6 sm:p-8 overflow-y-auto">
+      <div className="relative z-10 w-[86vw] max-w-[340px] bg-white h-full shadow-2xl flex flex-col justify-between border-l border-[#D8E7F3] p-5 sm:p-6 overflow-y-auto transform transition-transform duration-300 ease-out">
         <div>
           {/* Header row */}
-          <div className="flex items-center justify-between pb-6 border-b border-[#D8E7F3]">
+          <div className="flex items-center justify-between pb-5 border-b border-[#D8E7F3]">
             <Logo />
             <button
               onClick={onClose}
-              className="p-2 rounded-full text-[#163B5C] hover:bg-[#F0F8FF] transition-colors"
+              className="w-11 h-11 rounded-full text-[#0C233C] hover:bg-[#E6F1FC] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close menu"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Nav links */}
-          <nav className="mt-6 flex flex-col space-y-1">
+          <nav className="mt-5 flex flex-col space-y-1" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={onClose}
-                className="py-3 px-4 rounded-xl text-[16px] font-medium text-[#163B5C] hover:text-[#2878B5] hover:bg-[#F0F8FF] transition-colors flex items-center justify-between group"
+                className="min-h-[44px] py-2.5 px-3.5 rounded-xl text-[15px] font-medium text-[#0C233C] hover:text-[#0F67B1] hover:bg-[#E6F1FC]/70 transition-colors flex items-center justify-between group"
               >
                 <span>{link.label}</span>
-                <ArrowRight className="w-4 h-4 text-[#58758E] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-4 h-4 text-[#4A657D] opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
               </a>
             ))}
           </nav>
         </div>
 
         {/* Bottom Contact / CTA */}
-        <div className="pt-6 border-t border-[#D8E7F3] space-y-4">
+        <div className="pt-5 border-t border-[#D8E7F3] space-y-4">
           <button
             onClick={() => {
               onClose();
               onOpenQuote();
             }}
-            className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-[#2878B5] hover:bg-[#1f659a] text-white font-medium shadow-sm transition-colors"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[14px] font-semibold shadow-sm transition-all cursor-pointer"
           >
             <span>Get a Free Quote</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
           {/* Quick contact details */}
-          <div className="space-y-2.5 pt-2 text-sm text-[#58758E]">
+          <div className="space-y-2.5 pt-1 text-xs sm:text-sm text-[#4A657D]">
             <a
               href="tel:+919447012345"
-              className="flex items-center gap-3 hover:text-[#2878B5] transition-colors"
+              className="flex items-center gap-2.5 hover:text-[#0F67B1] transition-colors py-1"
             >
-              <Phone className="w-4 h-4 text-[#2878B5]" />
-              <span>+91 94470 12345 / +91 471 2345678</span>
+              <Phone className="w-4 h-4 text-[#0F67B1] shrink-0" />
+              <span className="break-all">+91 94470 12345 / +91 471 2345678</span>
             </a>
             <a
               href="mailto:enquiry@kochuvilasolars.com"
-              className="flex items-center gap-3 hover:text-[#2878B5] transition-colors"
+              className="flex items-center gap-2.5 hover:text-[#0F67B1] transition-colors py-1"
             >
-              <Mail className="w-4 h-4 text-[#2878B5]" />
-              <span>enquiry@kochuvilasolars.com</span>
+              <Mail className="w-4 h-4 text-[#0F67B1] shrink-0" />
+              <span className="break-all">enquiry@kochuvilasolars.com</span>
             </a>
-            <div className="flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#2878B5] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 py-1">
+              <MapPin className="w-4 h-4 text-[#0F67B1] shrink-0 mt-0.5" />
               <span>Kochuvila Solars, Renewable Plaza, Kerala</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-[#58758E] pt-2">
-            <ShieldCheck className="w-4 h-4 text-[#34815B]" />
-            <span>Govt. Approved & MNRE Certified Solar Provider</span>
+          <div className="flex items-center gap-2 text-[11px] text-[#4A657D] pt-2 border-t border-[#D8E7F3]/60">
+            <ShieldCheck className="w-4 h-4 text-[#168052] shrink-0" />
+            <span>MNRE Approved & KSEB Certified</span>
           </div>
         </div>
       </div>

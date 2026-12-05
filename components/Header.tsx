@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ArrowRight, Menu } from "lucide-react";
 import Logo from "./Logo";
@@ -14,6 +14,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const handleCloseMobileMenu = useCallback(() => setMobileMenuOpen(false), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,7 +25,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
       }
 
       // Track active section for nav indicator
-      const sections = ["hero", "about", "services", "portfolio", "calculator", "contact"];
+      const sections = ["hero", "about", "services", "portfolio", "contact"];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -46,7 +47,6 @@ export default function Header({ onOpenQuote }: HeaderProps) {
     { label: "About", href: "#about", id: "about" },
     { label: "Services", href: "#services", id: "services" },
     { label: "Projects", href: "#portfolio", id: "portfolio" },
-    { label: "Calculator", href: "#calculator", id: "calculator" },
     { label: "Contact", href: "#contact", id: "contact" },
   ];
 
@@ -55,26 +55,26 @@ export default function Header({ onOpenQuote }: HeaderProps) {
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-white/85 backdrop-blur-xl border-b border-[#D8E7F3]/80 py-3 shadow-[0_4px_24px_rgba(12,35,60,0.06)]"
-            : "bg-transparent py-5"
+            ? "bg-white/90 backdrop-blur-xl border-b border-[#D8E7F3]/80 py-2.5 sm:py-3 shadow-[0_4px_24px_rgba(12,35,60,0.06)]"
+            : "bg-transparent py-3.5 sm:py-5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2">
             {/* Left: Brand Logo */}
             <div className="shrink-0">
               <Logo />
             </div>
 
             {/* Center: Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-8 text-[14.5px] font-medium text-[#4A657D]">
+            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[14px] xl:text-[14.5px] font-medium text-[#4A657D]" aria-label="Primary navigation">
               {navLinks.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <a
                     key={item.label}
                     href={item.href}
-                    className={`relative py-1.5 transition-colors hover:text-[#0C233C] ${
+                    className={`relative py-1.5 whitespace-nowrap transition-colors hover:text-[#0C233C] ${
                       isActive ? "text-[#0C233C] font-semibold" : ""
                     }`}
                   >
@@ -88,22 +88,22 @@ export default function Header({ onOpenQuote }: HeaderProps) {
             </nav>
 
             {/* Right: Get a Free Quote Button + Hamburger Menu */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <button
                 onClick={onOpenQuote}
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[13.5px] font-semibold transition-all shadow-sm hover:shadow-md transform active:scale-95 group cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[13px] sm:text-[13.5px] font-semibold whitespace-nowrap transition-all shadow-sm hover:shadow-md transform active:scale-95 group cursor-pointer min-h-[42px]"
               >
                 <span>Get a Free Quote</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 shrink-0" />
               </button>
 
-              {/* Hamburger Button for mobile only (hidden on desktop) */}
+              {/* Hamburger Button for mobile & tablet (<1024px), min 44px touch target */}
               <button
                 onClick={() => setMobileMenuOpen(true)}
-                className="md:hidden p-2.5 rounded-full text-[#0C233C] hover:bg-[#E6F1FC] transition-colors cursor-pointer"
-                aria-label="Open menu"
+                className="lg:hidden w-11 h-11 rounded-xl text-[#0C233C] hover:bg-[#E6F1FC] active:bg-[#D8E7F3] flex items-center justify-center transition-colors cursor-pointer border border-transparent hover:border-[#D8E7F3]"
+                aria-label="Open mobile navigation menu"
               >
-                <Menu className="w-5 h-5 text-[#0C233C]" />
+                <Menu className="w-6 h-6 text-[#0C233C]" />
               </button>
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function Header({ onOpenQuote }: HeaderProps) {
       {/* Mobile / Side drawer */}
       <MobileMenu
         isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
+        onClose={handleCloseMobileMenu}
         onOpenQuote={onOpenQuote}
       />
     </>

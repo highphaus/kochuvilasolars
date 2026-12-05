@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ArrowRight, MapPin, X, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MapPin, X, CheckCircle2 } from "lucide-react";
 
 interface Project {
   id: string;
@@ -145,8 +145,36 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const currentIndexRef = useRef(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+
+  // Close modal on Escape & lock background scroll when modal is open
+  useEffect(() => {
+    if (!activeProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveProject(null);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [activeProject]);
+
+  // Track visibility of carousel section
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const filteredProjects =
     filter === "all"
@@ -157,17 +185,17 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
     const el = scrollContainerRef.current;
     if (!el) return;
 
-    const atStart = el.scrollLeft <= 8;
-    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 8;
-    setCanScrollLeft(!atStart);
-    setCanScrollRight(!atEnd);
-
     // Calculate which item is currently frontmost
     const card = el.firstElementChild as HTMLElement | null;
     if (card) {
-      const cardWidth = card.offsetWidth + 24; // width + gap
-      const newIdx = Math.round(el.scrollLeft / cardWidth);
-      setCurrentIndex(Math.min(Math.max(0, newIdx), filteredProjects.length - 1));
+      const gap = typeof window !== "undefined" && window.innerWidth >= 640 ? 24 : 16;
+      const cardWidth = card.offsetWidth + gap;
+      const newIdx = Math.min(
+        Math.max(0, Math.round(el.scrollLeft / cardWidth)),
+        filteredProjects.length - 1
+      );
+      currentIndexRef.current = newIdx;
+      setCurrentIndex(newIdx);
     }
   }, [filteredProjects.length]);
 
@@ -181,28 +209,39 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
     return () => window.removeEventListener("resize", handleResize);
   }, [updateScrollState, filter]);
 
+  // Auto-scroll carousel smoothly on smaller devices (< 1024px)
+  useEffect(() => {
+    if (isPaused || !isInView || activeProject || filteredProjects.length <= 1) return;
+    if (typeof window === "undefined") return;
+
+    const timer = window.setInterval(() => {
+      if (window.innerWidth >= 1024) return;
+      const el = scrollContainerRef.current;
+      if (!el) return;
+
+      const next = (currentIndexRef.current + 1) % filteredProjects.length;
+      const target = el.children[next] as HTMLElement | undefined;
+      if (target) {
+        const pad = window.innerWidth >= 640 ? 24 : 16;
+        el.scrollTo({
+          left: Math.max(0, target.offsetLeft - el.offsetLeft - pad),
+          behavior: "smooth",
+        });
+      }
+      currentIndexRef.current = next;
+      setCurrentIndex(next);
+    }, 3600);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, isInView, activeProject, filteredProjects.length]);
+
   const handleFilterChange = (newFilter: string) => {
     setFilter(newFilter);
+    currentIndexRef.current = 0;
     setCurrentIndex(0);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" });
     }
-  };
-
-  const handlePrev = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    const scrollAmount = card ? card.offsetWidth + 24 : 380;
-    el.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-  };
-
-  const handleNext = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const card = el.firstElementChild as HTMLElement | null;
-    const scrollAmount = card ? card.offsetWidth + 24 : 380;
-    el.scrollBy({ left: scrollAmount, behavior: "smooth" });
   };
 
   const scrollToIndex = (index: number) => {
@@ -219,63 +258,37 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
   };
 
   return (
-    <section id="portfolio" className="py-20 lg:py-28 bg-[#F5F9FD] border-t border-[#D8E7F3] overflow-hidden">
+    <section id="portfolio" className="py-14 sm:py-20 lg:py-28 bg-[#F5F9FD] border-t border-[#D8E7F3] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4 sm:gap-6">
           <div>
-            <div className="text-[12px] font-bold tracking-[0.2em] text-[#0F67B1] uppercase mb-3">
+            <div className="text-[11px] sm:text-[12px] font-bold tracking-[0.18em] text-[#0F67B1] uppercase mb-2.5 sm:mb-3">
               Proven Track Record
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0C233C] tracking-tight">
+            <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#0C233C] tracking-tight">
               Solar Solutions in Action
             </h2>
-            <p className="text-[16px] text-[#4A657D] mt-3 max-w-xl">
+            <p className="text-[14.5px] sm:text-[16px] text-[#4A657D] mt-2.5 sm:mt-3 max-w-xl">
               Explore our real completed installations across residential homes, commercial
               rooftops, and industrial plants. Built for maximum yield and longevity.
             </p>
           </div>
 
-          {/* Carousel Next/Prev Controls & Slide Counter */}
-          <div className="flex items-center gap-3 self-start md:self-end">
-            <span className="text-xs font-mono font-semibold text-[#4A657D] pr-1">
+          {/* Slide Counter */}
+          <div className="flex items-center self-start md:self-end">
+            <span className="text-xs font-mono font-semibold text-[#4A657D] bg-white px-3 py-1.5 rounded-full border border-[#D8E7F3] shadow-2xs">
               <span className="text-[#0C233C] font-bold">
                 {String(currentIndex + 1).padStart(2, "0")}
               </span>
               {" / "}
               <span>{String(filteredProjects.length).padStart(2, "0")}</span>
             </span>
-            <button
-              type="button"
-              onClick={handlePrev}
-              disabled={!canScrollLeft}
-              aria-label="Previous project"
-              className={`w-11 h-11 rounded-full border border-[#D8E7F3] flex items-center justify-center transition-all ${
-                canScrollLeft
-                  ? "bg-white text-[#0C233C] hover:bg-[#E6F1FC] hover:border-[#0F67B1] hover:text-[#0F67B1] cursor-pointer shadow-2xs active:scale-95"
-                  : "bg-white/40 text-[#D8E7F3] cursor-not-allowed border-[#D8E7F3]/60"
-              }`}
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              disabled={!canScrollRight}
-              aria-label="Next project"
-              className={`w-11 h-11 rounded-full border border-[#D8E7F3] flex items-center justify-center transition-all ${
-                canScrollRight
-                  ? "bg-white text-[#0C233C] hover:bg-[#E6F1FC] hover:border-[#0F67B1] hover:text-[#0F67B1] cursor-pointer shadow-2xs active:scale-95"
-                  : "bg-white/40 text-[#D8E7F3] cursor-not-allowed border-[#D8E7F3]/60"
-              }`}
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
           </div>
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap gap-2 mb-8 relative z-10">
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-8 relative z-10">
           {[
             { id: "all", label: "All Projects" },
             { id: "residential", label: "Residential" },
@@ -287,7 +300,7 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
               key={btn.id}
               type="button"
               onClick={() => handleFilterChange(btn.id)}
-              className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer select-none active:scale-95 ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-semibold transition-all cursor-pointer select-none active:scale-95 min-h-[38px] ${
                 filter === btn.id
                   ? "bg-[#0F67B1] text-white shadow-sm ring-2 ring-[#0F67B1]/20"
                   : "bg-white text-[#4A657D] hover:text-[#0C233C] hover:bg-[#E6F1FC] border border-[#D8E7F3]"
@@ -302,12 +315,16 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
         <div
           ref={scrollContainerRef}
           onScroll={updateScrollState}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pt-2 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => window.setTimeout(() => setIsPaused(false), 4500)}
+          className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 pt-2 -mx-4 px-4 scroll-px-4 sm:-mx-6 sm:px-6 sm:scroll-px-6 lg:-mx-8 lg:px-8 lg:scroll-px-8 no-scrollbar"
         >
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="snap-start shrink-0 w-[88vw] sm:w-[360px] lg:w-[390px] group bg-white rounded-2xl overflow-hidden border border-[#D8E7F3] hover:border-[#0F67B1]/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_-12px_rgba(15,103,177,0.18)] flex flex-col select-none"
+              className="snap-start shrink-0 w-[84vw] max-w-[340px] sm:w-[360px] sm:max-w-none lg:w-[390px] group bg-white rounded-2xl overflow-hidden border border-[#D8E7F3] hover:border-[#0F67B1]/60 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-12px_rgba(15,103,177,0.18)] flex flex-col select-none"
             >
               {/* Project Image */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E6F1FC]">
@@ -315,45 +332,47 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
                   src={project.image}
                   alt={project.title}
                   fill
+                  loading="eager"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 88vw, (max-width: 1200px) 360px, 390px"
+                  sizes="(max-width: 640px) 84vw, (max-width: 1024px) 360px, 390px"
                 />
-                {/* Capacity badge */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-bold text-[#0C233C] border border-[#D8E7F3] shadow-xs">
-                  {project.capacity}
-                </div>
-                {/* Category tag */}
-                <div className="absolute top-4 right-4 bg-[#0C233C]/85 backdrop-blur-xs text-white px-3 py-1 rounded-full text-xs font-medium">
-                  {project.categoryLabel}
+                {/* Capacity & Category Badges */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold text-[#0C233C] border border-[#D8E7F3] shadow-xs truncate max-w-[55%]">
+                    {project.capacity}
+                  </span>
+                  <span className="bg-[#0C233C]/85 backdrop-blur-xs text-white px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-medium truncate max-w-[45%]">
+                    {project.categoryLabel}
+                  </span>
                 </div>
               </div>
 
               {/* Card Body */}
-              <div className="p-6 flex flex-col flex-grow">
-                <div className="flex items-center gap-2 text-xs text-[#4A657D] mb-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1]" />
-                  <span>{project.location}</span>
-                  <span className="text-[#D8E7F3]">•</span>
-                  <span>Completed {project.year}</span>
+              <div className="p-4 sm:p-6 flex flex-col flex-grow">
+                <div className="flex items-center gap-2 text-xs text-[#4A657D] mb-2 truncate">
+                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1] shrink-0" />
+                  <span className="truncate">{project.location}</span>
+                  <span className="text-[#D8E7F3] shrink-0">•</span>
+                  <span className="shrink-0">{project.year}</span>
                 </div>
 
-                <h3 className="font-display text-lg font-bold text-[#0C233C] group-hover:text-[#0F67B1] transition-colors mb-2">
+                <h3 className="font-display text-[16.5px] sm:text-lg font-bold text-[#0C233C] group-hover:text-[#0F67B1] transition-colors mb-2">
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-[#4A657D] line-clamp-2 leading-relaxed mb-4 flex-grow">
+                <p className="text-xs sm:text-sm text-[#4A657D] line-clamp-2 leading-relaxed mb-4 flex-grow">
                   {project.summary}
                 </p>
 
                 {/* Key Metrics Pill */}
-                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-[#F5F9FD] border border-[#D8E7F3]/70 mb-5 text-xs">
+                <div className="grid grid-cols-2 gap-2 p-2.5 sm:p-3 rounded-xl bg-[#F5F9FD] border border-[#D8E7F3]/70 mb-4 sm:mb-5 text-xs">
                   <div>
-                    <span className="text-[#4A657D] block text-[11px]">Bill Reduction</span>
-                    <strong className="text-[#168052] font-semibold">{project.billReduction}</strong>
+                    <span className="text-[#4A657D] block text-[10.5px] sm:text-[11px]">Bill Reduction</span>
+                    <strong className="text-[#168052] font-semibold text-xs sm:text-sm">{project.billReduction}</strong>
                   </div>
                   <div>
-                    <span className="text-[#4A657D] block text-[11px]">Carbon Offset</span>
-                    <strong className="text-[#0C233C] font-semibold">{project.co2Offset}</strong>
+                    <span className="text-[#4A657D] block text-[10.5px] sm:text-[11px]">Carbon Offset</span>
+                    <strong className="text-[#0C233C] font-semibold text-xs sm:text-sm">{project.co2Offset}</strong>
                   </div>
                 </div>
 
@@ -361,7 +380,7 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
                 <button
                   type="button"
                   onClick={() => setActiveProject(project)}
-                  className="w-full py-2.5 px-4 rounded-xl border border-[#D8E7F3] group-hover:border-[#0F67B1] group-hover:bg-[#E6F1FC]/50 text-xs font-semibold text-[#0C233C] group-hover:text-[#0F67B1] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full min-h-[42px] py-2.5 px-4 rounded-xl border border-[#D8E7F3] group-hover:border-[#0F67B1] group-hover:bg-[#E6F1FC]/50 text-xs font-semibold text-[#0C233C] group-hover:text-[#0F67B1] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>View Technical Case Study</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -389,18 +408,18 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
         </div>
 
         {/* Bottom Banner with CTA */}
-        <div className="mt-14 p-8 rounded-3xl bg-white border border-[#D8E7F3] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-[#D8E7F3] flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6 shadow-xs">
           <div>
-            <h4 className="font-display text-xl font-bold text-[#0C233C]">
+            <h4 className="font-display text-lg sm:text-xl font-bold text-[#0C233C]">
               Have a similar rooftop or commercial facility?
             </h4>
-            <p className="text-sm text-[#4A657D] mt-1">
+            <p className="text-xs sm:text-sm text-[#4A657D] mt-1">
               We conduct customized drone-based shadow simulations and site assessments at zero cost.
             </p>
           </div>
           <button
             onClick={() => onOpenQuote()}
-            className="shrink-0 px-6 py-3 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white font-semibold text-sm transition-all shadow-xs cursor-pointer"
+            className="w-full sm:w-auto shrink-0 px-6 py-3 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white font-semibold text-xs sm:text-sm transition-all shadow-xs cursor-pointer min-h-[44px] text-center"
           >
             Request Free Site Assessment
           </button>
@@ -409,38 +428,45 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
 
       {/* Project Details Modal */}
       {activeProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
           <div
-            className="fixed inset-0 bg-[#102D46]/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#0C233C]/60 backdrop-blur-xs transition-opacity"
             onClick={() => setActiveProject(null)}
+            aria-hidden="true"
           />
 
-          <div className="relative bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#D8E7F3] z-10 max-h-[90vh] overflow-y-auto">
+          <div
+            className="relative bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 md:p-8 shadow-2xl border border-[#D8E7F3] z-10 max-h-[88vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeProject.title} case study`}
+          >
             <div className="flex items-start justify-between pb-4 border-b border-[#D8E7F3]">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0F67B1] bg-[#E6F1FC] px-2.5 py-0.5 rounded-full">
+              <div className="min-w-0 pr-2">
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F67B1] bg-[#E6F1FC] px-2.5 py-0.5 rounded-full inline-block">
                   {activeProject.capacity}
                 </span>
-                <h3 className="font-display text-2xl font-bold text-[#0C233C] mt-2">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0C233C] mt-2 truncate">
                   {activeProject.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-[#4A657D] mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1]" />
-                  <span>{activeProject.location}</span>
+                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1] shrink-0" />
+                  <span className="truncate">{activeProject.location}</span>
                   <span>•</span>
-                  <span>Commissioned {activeProject.year}</span>
+                  <span className="shrink-0">Commissioned {activeProject.year}</span>
                 </div>
               </div>
 
               <button
                 onClick={() => setActiveProject(null)}
-                className="p-2 text-[#4A657D] hover:text-[#0C233C] rounded-full hover:bg-[#F5F9FD]"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#4A657D] hover:text-[#0C233C] hover:bg-[#F5F9FD] transition-colors shrink-0 cursor-pointer"
+                aria-label="Close case study"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-5 space-y-4 sm:space-y-5">
               <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden">
                 <Image
                   src={activeProject.image}
@@ -450,16 +476,16 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
                 />
               </div>
 
-              <p className="text-sm text-[#4A657D] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A657D] leading-relaxed">
                 {activeProject.summary}
               </p>
 
               {/* Technical Specifications */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#0C233C] mb-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#0C233C] mb-2.5">
                   Technical System Architecture
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-[#F5F9FD] border border-[#D8E7F3]">
                     <span className="text-[#4A657D] block mb-1">Solar PV Modules</span>
                     <strong className="text-[#0C233C] font-medium">
@@ -488,25 +514,25 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
               </div>
 
               {activeProject.clientQuote && (
-                <div className="p-4 rounded-xl bg-[#E6F6EE] border border-[#168052]/30 text-xs italic text-[#0C233C]">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-[#E6F6EE] border border-[#168052]/30 text-xs italic text-[#0C233C]">
                   "{activeProject.clientQuote}"
                 </div>
               )}
 
-              <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                 <button
                   onClick={() => {
                     const title = activeProject.title;
                     setActiveProject(null);
                     onOpenQuote(title);
                   }}
-                  className="flex-1 py-3 px-6 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white font-semibold text-sm transition-all text-center cursor-pointer"
+                  className="flex-1 min-h-[44px] py-3 px-5 sm:px-6 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white font-semibold text-xs sm:text-sm transition-all text-center cursor-pointer"
                 >
                   Inquire About Similar Setup
                 </button>
                 <button
                   onClick={() => setActiveProject(null)}
-                  className="py-3 px-6 rounded-full border border-[#D8E7F3] text-[#4A657D] hover:text-[#0C233C] text-sm font-semibold transition-colors cursor-pointer"
+                  className="min-h-[44px] py-3 px-5 sm:px-6 rounded-full border border-[#D8E7F3] text-[#4A657D] hover:text-[#0C233C] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                 >
                   Close
                 </button>
