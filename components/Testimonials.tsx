@@ -7,7 +7,6 @@ import { useMobileCarousel } from "@/lib/useMobileCarousel";
 interface Testimonial {
   name: string;
   role: string;
-  location: string;
   system: string;
   feedback: string;
   savings: string;
@@ -17,7 +16,6 @@ const testimonials: Testimonial[] = [
   {
     name: "Dr. K. Narayanan",
     role: "Villa Owner",
-    location: "Kowdiar, Trivandrum",
     system: "10 kW On-Grid Solar Plant",
     feedback:
       "Kochuvila Solars delivered precisely what they promised. Their engineers took time to analyze our rooftop layout and designed an elevated structure that leaves the terrace usable. Our KSEB bill dropped from ₹12,000 to the minimum tariff charge.",
@@ -26,7 +24,6 @@ const testimonials: Testimonial[] = [
   {
     name: "Mathews Thomas",
     role: "Managing Director, Apex Technologies",
-    location: "Technopark Area",
     system: "120 kW Commercial Rooftop",
     feedback:
       "Switching to solar was a major corporate milestone for us. Kochuvila's team demonstrated exemplary safety protocols and zero business downtime during the rooftop installation. The live cloud monitoring dashboard is fantastic.",
@@ -35,7 +32,6 @@ const testimonials: Testimonial[] = [
   {
     name: "Sujatha Pillai",
     role: "Homeowner",
-    location: "Asramam, Kollam",
     system: "5 kW Residential Hybrid + Solar Water Heater",
     feedback:
       "We installed both solar panels and the evacuated tube solar water heater. During monsoons and peak summer alike, we have uninterrupted hot water and zero power interruptions. Truly professional service and courteous technicians.",
@@ -104,7 +100,7 @@ export default function Testimonials() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
                     <h4 className="text-xs sm:text-sm font-bold text-[#163B5C] truncate">{item.name}</h4>
-                    <p className="text-[11px] sm:text-xs text-[#58758E] truncate">{item.role} • {item.location}</p>
+                    <p className="text-[11px] sm:text-xs text-[#58758E] truncate">{item.role}</p>
                   </div>
                   <span className="text-[10.5px] sm:text-[11px] font-bold text-[#34815B] bg-[#E8F3EC] px-2.5 py-1 rounded-full shrink-0">
                     {item.savings}

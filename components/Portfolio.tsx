@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ArrowRight, MapPin, X, CheckCircle2 } from "lucide-react";
+import { ArrowRight, X, CheckCircle2 } from "lucide-react";
 
 interface Project {
   id: string;
@@ -10,7 +10,6 @@ interface Project {
   category: "residential" | "commercial" | "industrial" | "water-heating";
   categoryLabel: string;
   capacity: string;
-  location: string;
   year: string;
   image: string;
   summary: string;
@@ -32,7 +31,6 @@ const portfolioProjects: Project[] = [
     category: "residential",
     categoryLabel: "Residential Solar",
     capacity: "12 kW Grid-Tied",
-    location: "Kowdiar, Trivandrum",
     year: "2025",
     image: "/kerala-residential-solar.jpg",
     summary:
@@ -54,7 +52,6 @@ const portfolioProjects: Project[] = [
     category: "commercial",
     categoryLabel: "Commercial Solar",
     capacity: "150 kW Rooftop Array",
-    location: "Technopark Phase III, Trivandrum",
     year: "2025",
     image: "/kerala-commercial-solar.jpg",
     summary:
@@ -76,7 +73,6 @@ const portfolioProjects: Project[] = [
     category: "industrial",
     categoryLabel: "Industrial Solar",
     capacity: "350 kW Megawatt Unit",
-    location: "Industrial Corridor, Kochi",
     year: "2024",
     image: "/industrial-solar.jpg",
     summary:
@@ -98,7 +94,6 @@ const portfolioProjects: Project[] = [
     category: "residential",
     categoryLabel: "Residential Solar",
     capacity: "8 kW Rooftop Solar",
-    location: "Kollam Beach Road",
     year: "2025",
     image: "/hero-kerala-solar.jpg",
     summary:
@@ -118,7 +113,6 @@ const portfolioProjects: Project[] = [
     category: "water-heating",
     categoryLabel: "Solar Water Heating",
     capacity: "2,000 LPD Central System",
-    location: "Kumarakom Backwaters",
     year: "2024",
     image: "/kerala-resort-solar.jpg",
     summary:
@@ -336,11 +330,10 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
 
               {/* Card Body */}
               <div className="p-4 sm:p-6 flex flex-col flex-grow">
-                <div className="flex items-center gap-2 text-xs text-[#4A657D] mb-2 truncate">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1] shrink-0" />
-                  <span className="truncate">{project.location}</span>
-                  <span className="text-[#D8E7F3] shrink-0">•</span>
-                  <span className="shrink-0">{project.year}</span>
+                <div className="flex items-center gap-2 text-xs text-[#4A657D] mb-2">
+                  <span className="font-medium text-[#0F67B1]">{project.categoryLabel}</span>
+                  <span className="text-[#D8E7F3]">•</span>
+                  <span>Commissioned {project.year}</span>
                 </div>
 
                 <h3 className="font-display text-[16.5px] sm:text-lg font-bold text-[#0C233C] group-hover:text-[#0F67B1] transition-colors mb-2">
@@ -437,10 +430,9 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
                   {activeProject.title}
                 </h3>
                 <div className="flex items-center gap-2 text-xs text-[#4A657D] mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F67B1] shrink-0" />
-                  <span className="truncate">{activeProject.location}</span>
+                  <span>{activeProject.categoryLabel}</span>
                   <span>•</span>
-                  <span className="shrink-0">Commissioned {activeProject.year}</span>
+                  <span>Commissioned {activeProject.year}</span>
                 </div>
               </div>
 
