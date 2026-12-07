@@ -139,7 +139,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenQuote }: MobileMenuP
             </a>
             <div className="flex items-start gap-2.5 py-1">
               <MapPin className="w-4 h-4 text-[#0F67B1] shrink-0 mt-0.5" />
-              <span>Kochuvila Solars, Renewable Plaza, Kerala</span>
+              <span>{CONTACT_INFO.fullAddress}</span>
             </div>
           </div>
 

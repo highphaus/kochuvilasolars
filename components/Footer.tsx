@@ -115,7 +115,7 @@ export default function Footer({ onOpenQuote }: FooterProps) {
             <div className="flex flex-wrap md:flex-col items-start gap-x-5 gap-y-2.5 text-xs sm:text-sm text-[#D6EAF8]/75">
               <div className="flex items-start gap-2 min-w-0">
                 <MapPin className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
-                <span>Renewable Plaza, NH Bypass, Kerala</span>
+                <span>Pangode, Thiruvananthapuram, Keralam 695609</span>
               </div>
               <div className="flex flex-wrap md:flex-col items-start gap-x-4 gap-y-2 text-xs sm:text-sm text-[#D6EAF8]/75">
                 <a

@@ -141,13 +141,11 @@ export default function Contact({ initialData }: ContactProps) {
                       Main Office Address
                     </h4>
                     <p className="text-xs sm:text-sm text-[#58758E] mt-1 leading-relaxed">
-                      <strong>Kochuvila Solars Energy Hub</strong>
+                      <strong>Kochuvila Solars</strong>
                       <br />
-                      2nd Floor, Renewable Energy Plaza,
+                      {CONTACT_INFO.addressStreet},
                       <br />
-                      National Highway Bypass, Near Technopark,
-                      <br />
-                      Trivandrum / Kollam, Kerala – 695024
+                      {CONTACT_INFO.addressStatePin}
                     </p>
                   </div>
                 </div>
@@ -242,53 +240,6 @@ export default function Contact({ initialData }: ContactProps) {
                   <span>Alternate WhatsApp ({CONTACT_INFO.secondaryPhoneDisplay})</span>
                 </a>
               </div>
-            </div>
-
-            {/* Stylized Map Card */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-[#D8E7F3] shadow-sm relative overflow-hidden">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#163B5C]">
-                  Location Map & Directions
-                </span>
-                <span className="text-xs text-[#34815B] font-medium flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-[#34815B] animate-ping" />
-                  Open Today
-                </span>
-              </div>
-
-              {/* Map Canvas Graphic */}
-              <div className="relative h-36 sm:h-44 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#E4F2FC] to-[#D6EAF8] border border-[#D8E7F3] p-4 flex flex-col justify-between overflow-hidden">
-                {/* Decorative map grid lines */}
-                <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#2878B5_1px,transparent_1px)] [background-size:16px_16px]" />
-
-                <div className="relative z-10 flex flex-wrap items-center justify-between gap-1.5">
-                  <span className="text-[11px] xs:text-xs font-semibold text-[#163B5C] bg-white/90 px-2.5 py-1 rounded-lg shadow-2xs">
-                    Trivandrum Bypass • NH 66
-                  </span>
-                  <span className="text-[10.5px] xs:text-[11px] font-medium text-[#58758E] bg-white/90 px-2 py-0.5 rounded-md">
-                    2.4 km from Tech Hub
-                  </span>
-                </div>
-
-                <div className="relative z-10 flex items-center gap-3 bg-white/95 backdrop-blur-xs p-3 rounded-xl border border-[#D8E7F3] shadow-xs">
-                  <div className="w-8 h-8 rounded-full bg-[#2878B5] text-white flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div className="text-xs">
-                    <div className="font-bold text-[#163B5C]">Kochuvila Solars Headquarters</div>
-                    <div className="text-[#58758E]">Rooftop Demo & Consultation Studio</div>
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href="https://maps.google.com/?q=Kochuvila+Solars+Kerala"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 block text-center text-xs font-semibold text-[#2878B5] hover:underline"
-              >
-                Open in Google Maps for Driving Directions →
-              </a>
             </div>
           </div>
 
