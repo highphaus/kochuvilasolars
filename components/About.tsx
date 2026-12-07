@@ -12,11 +12,11 @@ interface AboutProps {
 export default function About({ onOpenQuote }: AboutProps) {
   const strengths = [
     {
-      title: "In-House Engineering Team",
+      title: "Dedicated Engineering Team",
       desc: "Zero outsourced subcontractors. Every system is planned, wired, and tested by certified solar engineers.",
     },
     {
-      title: "25-Year Performance Warranty",
+      title: "25 Year Performance Warranty",
       desc: "Guaranteed minimum 84.8% power output at Year 25 with comprehensive product coverage.",
     },
     {
@@ -24,7 +24,7 @@ export default function About({ onOpenQuote }: AboutProps) {
       desc: "Live generation tracking on your smartphone with automated inverter health alerts.",
     },
     {
-      title: "Turnkey Net-Metering Liaison",
+      title: "Turnkey Net Metering Liaison",
       desc: "Complete documentation, safety inspections, and DISCOM meter replacement managed for you.",
     },
   ];
@@ -65,12 +65,12 @@ export default function About({ onOpenQuote }: AboutProps) {
               About Kochuvila Solars
             </div>
             <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold text-[#163B5C] tracking-tight leading-[1.2] mb-4 sm:mb-6">
-              Powering a Cleaner, More Self-Reliant Future
+              Powering a Cleaner, Independent Future
             </h2>
             <p className="text-[14.5px] sm:text-[16px] text-[#58758E] leading-relaxed mb-6 sm:mb-8">
               At Kochuvila Solars, we believe that making the transition to solar energy should be
-              seamless, transparent, and financially rewarding. We engineer high-durability rooftop
-              and ground-mount solar power systems that convert abundant everyday sunlight into
+              seamless, transparent, and financially rewarding. We engineer durable rooftop
+              and ground mounted solar power systems that convert abundant everyday sunlight into
               dependable electricity for decades to come.
             </p>
 

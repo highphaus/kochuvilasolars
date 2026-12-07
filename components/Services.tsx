@@ -23,11 +23,11 @@ const servicesData: ServiceItem[] = [
     title: "Residential Solar",
     shortDesc: "Power your home with clean, renewable energy.",
     fullDesc:
-      "Engineered for modern villas and residential bungalows. Enjoy up to 90% savings on domestic electricity bills with smart net-metering and sleek monocrystalline panels that elevate your home's architecture.",
+      "Engineered for modern villas and residential bungalows. Enjoy up to 90% savings on domestic electricity bills with smart net metering and sleek monocrystalline panels that elevate your home's architecture.",
     features: [
-      "On-grid, Hybrid, and Off-grid configurations",
-      "KSEB / State DISCOM Net-Metering approval handled end-to-end",
-      "Tier-1 All-Black Monocrystalline PERC/TOPCon Panels",
+      "Grid connected, Hybrid, and Battery backup configurations",
+      "KSEB / State DISCOM Net Metering approval handled completely",
+      "Tier 1 All Black Monocrystalline PERC/TOPCon Panels",
       "Smartphone companion app for live solar generation tracking",
     ],
     specs: "3 kW to 15 kW Systems",
@@ -43,9 +43,9 @@ const servicesData: ServiceItem[] = [
       "Transform idle rooftop space into a profitable clean power asset. Our commercial rooftop installations deliver rapid payback, accelerated depreciation tax benefits, and stable predictable energy costs for businesses.",
     features: [
       "Commercial tariff cost reduction of up to 75%",
-      "Engineered non-penetrative mounting structures for flat roofs",
-      "High-efficiency three-phase commercial string inverters",
-      "Custom safety walkways, life-lines, and lightning protection",
+      "Engineered clamp mounted structures for flat roofs",
+      "High efficiency three phase commercial string inverters",
+      "Custom safety walkways, lifelines, and lightning protection",
     ],
     specs: "20 kW to 250 kW Systems",
     idealFor: "Offices, Hospitals, Educational Campuses, Retail Malls",
@@ -57,12 +57,12 @@ const servicesData: ServiceItem[] = [
     title: "Industrial Solar",
     shortDesc: "Power your business for a brighter future.",
     fullDesc:
-      "High-capacity solar infrastructure designed to withstand demanding industrial loads. Engineered for warehouses, manufacturing units, cold storage facilities, and processing plants with heavy daytime power demands.",
+      "High capacity solar infrastructure designed to withstand demanding industrial loads. Engineered for warehouses, manufacturing units, cold storage facilities, and processing plants with heavy daytime power demands.",
     features: [
       "Heavy load synchronization with existing HT transformers and DG sets",
-      "Corrosion-resistant anodized aluminium & hot-dip galvanized racking",
-      "SCADA-integrated cloud monitoring with automated fault alerts",
-      "String-level diagnostics and automated solar cleaning system options",
+      "Corrosion resistant anodized aluminium & marine grade racking",
+      "Smart SCADA cloud monitoring with automated fault alerts",
+      "String level diagnostics and automated solar cleaning system options",
     ],
     specs: "100 kW to Megawatt (MW) Scale",
     idealFor: "Manufacturing Plants, Warehouses, Cold Storage, Factories",
@@ -74,11 +74,11 @@ const servicesData: ServiceItem[] = [
     title: "Solar Water Heating",
     shortDesc: "Hot water, naturally.",
     fullDesc:
-      "Zero-electricity hot water solutions utilizing advanced evacuated tube collector (ETC) technology and food-grade stainless steel storage tanks. Perfect for domestic use, hospitality, hostels, and hospitals.",
+      "Pure solar hot water solutions utilizing advanced evacuated tube collector (ETC) technology and food grade stainless steel storage tanks. Perfect for domestic use, hospitality, hostels, and hospitals.",
     features: [
-      "High-efficiency Borosilicate 3.3 triple-layer evacuated glass tubes",
-      "Pressurized and non-pressurized configurations for all water head heights",
-      "High-density PUF insulation for 72+ hour heat retention overnight",
+      "High efficiency Borosilicate 3.3 triple layer evacuated glass tubes",
+      "Pressurized and standard configurations for all water head heights",
+      "High density PUF insulation for 72+ hour heat retention overnight",
       "Backup electrical heating element with digital thermostat for monsoon season",
     ],
     specs: "100 LPD to 5,000+ LPD Capacities",
@@ -95,20 +95,20 @@ const highlightPillars = [
   {
     eyebrow: "Guaranteed Performance",
     eyebrowColor: "text-[#2878B5]",
-    title: "25-Year Linear Warranty",
-    desc: "Tier-1 photovoltaic modules designed to deliver over 85% generation capacity even after a quarter of a century.",
+    title: "25 Year Linear Warranty",
+    desc: "Tier 1 photovoltaic modules designed to deliver over 85% generation capacity even after a quarter of a century.",
   },
   {
     eyebrow: "Govt. Subsidies & Approvals",
     eyebrowColor: "text-[#34815B]",
-    title: "Hassle-Free Net Metering",
+    title: "Seamless Net Metering",
     desc: "We handle the entire DISCOM application, inspection documentation, meter replacement, and MNRE subsidy disbursement.",
   },
   {
     eyebrow: "Engineering Precision",
     eyebrowColor: "text-[#2878B5]",
     title: "Wind Load Rated Structures",
-    desc: "Structural frameworks certified to withstand cyclone-level wind velocities up to 160 km/h without rooftop punctures.",
+    desc: "Structural frameworks certified to withstand severe wind speeds up to 160 km/h without rooftop punctures.",
   },
 ];
 
@@ -160,7 +160,7 @@ export default function Services({ onOpenQuote }: ServicesProps) {
               for Every Space
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#4A657D] leading-relaxed mb-6 sm:mb-7">
-              From homes to large-scale commercial projects, we design and deliver solar systems
+              From homes to large commercial projects, we design and deliver solar systems
               that fit your energy needs and budget.
             </p>
             <a

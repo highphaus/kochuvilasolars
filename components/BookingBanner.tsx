@@ -25,7 +25,7 @@ export default function BookingBanner({ onOpenQuote }: BookingBannerProps) {
               Ready to Power Your Property with Sunlight?
             </h2>
             <p className="text-xs sm:text-sm text-[#D6EAF8]/85 mt-2 leading-relaxed">
-              Book a free on-site roof inspection, shadow analysis & custom solar savings report.
+              Book a free roof inspection, shadow analysis, and custom solar savings report.
             </p>
           </div>
 

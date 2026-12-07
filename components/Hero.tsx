@@ -77,7 +77,7 @@ export default function Hero({ onOpenQuote, onOpenVideo }: HeroProps) {
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col justify-start text-left">
             {/* Supporting Copy */}
             <p className="text-[15px] sm:text-[17px] leading-relaxed text-[#4A657D] max-w-xl mb-6 sm:mb-8 font-normal">
-              Kochuvila Solars provides reliable, high-performance solar solutions for homes and
+              Kochuvila Solars provides reliable, high efficiency solar solutions for homes and
               businesses. Clean energy for a smarter, greener future.
             </p>
 
@@ -121,7 +121,7 @@ export default function Hero({ onOpenQuote, onOpenVideo }: HeroProps) {
               </div>
               <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 border border-[#D8E7F3]/80 shadow-2xs whitespace-nowrap">
                 <span className="w-2 h-2 rounded-full bg-[#0F67B1] shrink-0" />
-                <span className="text-[12px] font-semibold text-[#0C233C]">25-Yr Warranty</span>
+                <span className="text-[12px] font-semibold text-[#0C233C]">25 Year Warranty</span>
               </div>
             </div>
           </div>

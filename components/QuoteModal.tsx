@@ -15,7 +15,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [service, setService] = useState(presetService || "Residential Solar");
-  const [monthlyBill, setMonthlyBill] = useState("₹5,000 - ₹10,000");
+  const [monthlyBill, setMonthlyBill] = useState("₹5,000 to ₹10,000");
   const [waUrl, setWaUrl] = useState<string | null>(null);
 
   // Sync presetService while modal is open
@@ -107,7 +107,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
               WhatsApp Quote Ready!
             </h4>
             <p className="text-xs sm:text-sm text-[#58758E] max-w-xs mx-auto leading-relaxed">
-              Thank you, <strong>{name}</strong>. Send the pre-filled message in WhatsApp to get
+              Thank you, <strong>{name}</strong>. Send the prepared message in WhatsApp to get
               your quote for <strong>{service}</strong>.
             </p>
             <div className="pt-2 flex flex-col xs:flex-row items-center justify-center gap-2.5">
@@ -202,9 +202,9 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
                   className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] outline-none text-base sm:text-xs text-[#163B5C] bg-[#F0F8FF]/30 cursor-pointer"
                 >
                   <option value="Under ₹3,000">Under ₹3,000</option>
-                  <option value="₹3,000 - ₹6,000">₹3,000 - ₹6,000</option>
-                  <option value="₹6,000 - ₹12,000">₹6,000 - ₹12,000</option>
-                  <option value="₹12,000 - ₹25,000">₹12,000 - ₹25,000</option>
+                  <option value="₹3,000 to ₹6,000">₹3,000 to ₹6,000</option>
+                  <option value="₹6,000 to ₹12,000">₹6,000 to ₹12,000</option>
+                  <option value="₹12,000 to ₹25,000">₹12,000 to ₹25,000</option>
                   <option value="Over ₹25,000">Over ₹25,000</option>
                 </select>
               </div>
@@ -223,7 +223,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
 
             <div className="flex items-center justify-center gap-1.5 text-[10.5px] sm:text-[11px] text-[#58758E] pt-1">
               <ShieldCheck className="w-3.5 h-3.5 text-[#34815B] shrink-0" />
-              <span>Includes 100% Free On-Site Shadow Analysis</span>
+              <span>Includes 100% Free Site Shadow Analysis</span>
             </div>
           </form>
         )}

@@ -30,18 +30,18 @@ const portfolioProjects: Project[] = [
     title: "Greenfield Heritage Villa",
     category: "residential",
     categoryLabel: "Residential Solar",
-    capacity: "12 kW Grid-Tied",
+    capacity: "12 kW Grid Connected",
     year: "2025",
     image: "/kerala-residential-solar.jpg",
     summary:
-      "Full rooftop grid-tied solar system with monocrystalline panels seamlessly integrated with Kerala clay-tile pitched architecture. Covers home air conditioning and EV charging requirements.",
+      "Full rooftop solar system with monocrystalline panels seamlessly integrated with Kerala clay tile pitched architecture. Covers home air conditioning and EV charging requirements.",
     billReduction: "88% Monthly Bill Cut",
     co2Offset: "14.2 Tons / Year",
     systemSpecs: {
-      panels: "22x 550W Tier-1 Bi-facial Monocrystalline PERC",
-      inverter: "12kW Three-Phase Hybrid Smart Inverter",
+      panels: "22x 550W Tier 1 Bifacial Monocrystalline PERC",
+      inverter: "12kW Three Phase Hybrid Smart Inverter",
       structure: "Custom anodized aluminium elevated rails",
-      metering: "KSEB Bi-directional Net Metering approved",
+      metering: "KSEB Bidirectional Net Metering approved",
     },
     clientQuote:
       "Our monthly power bills dropped from ₹14,500 to the minimum tariff fee of just ₹380. Kochuvila Solars handled the entire government liaison effortlessly.",
@@ -55,14 +55,14 @@ const portfolioProjects: Project[] = [
     year: "2025",
     image: "/kerala-commercial-solar.jpg",
     summary:
-      "Commercial non-penetrative solar deployment spanning IT corporate rooftops. Provides daylight peak power offset for server rooms, HVAC chillers, and workstation lighting.",
+      "Commercial clamp mounted solar deployment spanning IT corporate rooftops. Provides daylight peak power offset for server rooms, HVAC chillers, and workstation lighting.",
     billReduction: "72% Peak Tariff Cut",
     co2Offset: "185 Tons / Year",
     systemSpecs: {
-      panels: "275x 545W High-Efficiency Monocrystalline modules",
+      panels: "275x 545W High Efficiency Monocrystalline modules",
       inverter: "2x 75kW Commercial String Inverters with SCADA",
-      structure: "Ballasted non-penetrative aerodynamic framing",
-      metering: "11kV HT Interconnection with net-export sync",
+      structure: "Ballasted roof safe aerodynamic framing",
+      metering: "11kV HT Interconnection with net export sync",
     },
     clientQuote:
       "Payback period calculated at under 3.2 years with accelerated depreciation benefits. Kochuvila's engineering team exceeded all safety milestones.",
@@ -76,17 +76,17 @@ const portfolioProjects: Project[] = [
     year: "2024",
     image: "/industrial-solar.jpg",
     summary:
-      "Large-scale industrial solar installation on pre-engineered steel building roofs with dedicated high-load balancing to power refrigeration and cold storage compressors during peak sun hours.",
+      "Large industrial solar installation on pre engineered steel building roofs with dedicated load balancing to power refrigeration and cold storage compressors during peak sun hours.",
     billReduction: "₹28.5 Lakhs Annual Savings",
     co2Offset: "410 Tons / Year",
     systemSpecs: {
-      panels: "640x 550W Dual-Glass Anti-Soiling PV Modules",
+      panels: "640x 550W Dual Glass Anti Soiling PV Modules",
       inverter: "4x 100kW Industrial Inverters with cloud telemetry",
-      structure: "Direct standing-seam clamp system (zero drill)",
-      metering: "HT Dual-Circuit Net-Meter with power factor tuning",
+      structure: "Direct standing seam clamp system (zero drill)",
+      metering: "HT Dual Circuit Net Meter with power factor tuning",
     },
     clientQuote:
-      "Reliability is mission-critical for cold storage. This system runs synchronously with our backup generators without a microsecond of fluctuation.",
+      "Reliability is crucial for cold storage. This system runs synchronously with our backup generators without a microsecond of fluctuation.",
   },
   {
     id: "modern-residence-8kw",
@@ -101,10 +101,10 @@ const portfolioProjects: Project[] = [
     billReduction: "92% Grid Reliance Reduced",
     co2Offset: "9.8 Tons / Year",
     systemSpecs: {
-      panels: "15x 540W Marine-grade Anti-Corrosion PV Modules",
+      panels: "15x 540W Marine Grade Anti Corrosion PV Modules",
       inverter: "8kW Hybrid Inverter with 10kWh Lithium Battery",
-      structure: "Marine-grade 6063-T6 Aluminium Racking",
-      metering: "Single-phase KSEB Net Meter with Auto-Island",
+      structure: "Marine Grade 6063 Aluminium Racking",
+      metering: "Single phase KSEB Net Meter with Auto Island",
     },
   },
   {
@@ -120,13 +120,13 @@ const portfolioProjects: Project[] = [
     billReduction: "100% Water Heating Power Replaced",
     co2Offset: "22 Tons / Year",
     systemSpecs: {
-      panels: "8x 250 LPD Triple-Layer Evacuated Tube Collectors",
+      panels: "8x 250 LPD Triple Layer Evacuated Tube Collectors",
       inverter: "Digital Thermostatic Booster & Auto Circulator",
-      structure: "Food-grade SUS304 Stainless Steel Inner Tanks",
+      structure: "Food Grade SUS304 Stainless Steel Inner Tanks",
       metering: "Zero Electric Draw during 95% of the year",
     },
     clientQuote:
-      "Guests love the natural hot water and our green footprint score improved dramatically, earning us eco-tourism certification.",
+      "Guests love the natural hot water and our green footprint score improved dramatically, earning us eco tourism certification.",
   },
 ];
 
@@ -394,7 +394,7 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
               Have a similar rooftop or commercial facility?
             </h4>
             <p className="text-xs sm:text-sm text-[#4A657D] mt-1">
-              We conduct customized drone-based shadow simulations and site assessments at zero cost.
+              We conduct customized drone shadow simulations and site assessments at zero cost.
             </p>
           </div>
           <button

@@ -16,7 +16,7 @@ const testimonials: Testimonial[] = [
   {
     name: "Dr. K. Narayanan",
     role: "Villa Owner",
-    system: "10 kW On-Grid Solar Plant",
+    system: "10 kW Grid Connected Solar Plant",
     feedback:
       "Kochuvila Solars delivered precisely what they promised. Their engineers took time to analyze our rooftop layout and designed an elevated structure that leaves the terrace usable. Our KSEB bill dropped from ₹12,000 to the minimum tariff charge.",
     savings: "Saved ₹11,500/mo",
@@ -63,7 +63,7 @@ export default function Testimonials() {
             Trusted by Homeowners & Enterprises
           </h2>
           <p className="text-[14.5px] sm:text-[16px] text-[#4A657D] mt-2.5 sm:mt-3">
-            Read what our clients say about their transition to clean solar power and long-term
+            Read what our clients say about their transition to clean solar power and lasting
             savings with Kochuvila Solars.
           </p>
         </div>

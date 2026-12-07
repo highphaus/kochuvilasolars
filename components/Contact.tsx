@@ -34,7 +34,7 @@ export default function Contact({ initialData }: ContactProps) {
     phone: "",
     location: "",
     serviceType: "Residential Solar",
-    monthlyBill: "₹5,000 - ₹10,000",
+    monthlyBill: "₹5,000 to ₹10,000",
     roofType: "RCC Flat Concrete Roof",
     message: "",
   });
@@ -97,7 +97,7 @@ export default function Contact({ initialData }: ContactProps) {
       phone: "",
       location: "",
       serviceType: "Residential Solar",
-      monthlyBill: "₹5,000 - ₹10,000",
+      monthlyBill: "₹5,000 to ₹10,000",
       roofType: "RCC Flat Concrete Roof",
       message: "",
     });
@@ -210,9 +210,9 @@ export default function Contact({ initialData }: ContactProps) {
                       Working Hours
                     </h4>
                     <p className="text-xs sm:text-sm text-[#58758E] mt-1 leading-relaxed">
-                      Monday – Saturday: <strong>8:30 AM – 6:30 PM</strong>
+                      Monday to Saturday: <strong>8:30 AM to 6:30 PM</strong>
                       <br />
-                      Sunday: <em>Emergency Technical On-Call</em>
+                      Sunday: <em>Emergency Technical Support</em>
                     </p>
                   </div>
                 </div>
@@ -261,8 +261,8 @@ export default function Contact({ initialData }: ContactProps) {
                       Thank You, {submittedTicket.name}!
                     </h3>
                     <p className="text-xs sm:text-sm text-[#58758E] max-w-md mx-auto mt-2">
-                      Your pre-filled WhatsApp enquiry has been launched. Send the message in
-                      WhatsApp to connect immediately with our solar engineering team.
+                      Your WhatsApp enquiry message is ready. Send the message in WhatsApp to
+                      connect immediately with our solar engineering team.
                     </p>
                   </div>
 
@@ -318,7 +318,7 @@ export default function Contact({ initialData }: ContactProps) {
                       Send a WhatsApp Enquiry or Request a Quote
                     </h3>
                     <p className="text-xs sm:text-sm text-[#58758E] mt-1">
-                      Fill out your details below to open a pre-filled WhatsApp chat with our solar engineers.
+                      Fill out your details below to start a WhatsApp enquiry chat with our solar engineers.
                     </p>
                   </div>
 
@@ -400,10 +400,10 @@ export default function Contact({ initialData }: ContactProps) {
                         className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 cursor-pointer min-h-[44px]"
                       >
                         <option value="Under ₹3,000">Under ₹3,000 / month</option>
-                        <option value="₹3,000 - ₹6,000">₹3,000 - ₹6,000 / month</option>
-                        <option value="₹6,000 - ₹12,000">₹6,000 - ₹12,000 / month</option>
-                        <option value="₹12,000 - ₹25,000">₹12,000 - ₹25,000 / month</option>
-                        <option value="₹25,000 - ₹75,000">₹25,000 - ₹75,000 / month</option>
+                        <option value="₹3,000 to ₹6,000">₹3,000 to ₹6,000 / month</option>
+                        <option value="₹6,000 to ₹12,000">₹6,000 to ₹12,000 / month</option>
+                        <option value="₹12,000 to ₹25,000">₹12,000 to ₹25,000 / month</option>
+                        <option value="₹25,000 to ₹75,000">₹25,000 to ₹75,000 / month</option>
                         <option value="Over ₹75,000 (Commercial/HT)">Over ₹75,000 (Commercial/HT)</option>
                       </select>
                     </div>

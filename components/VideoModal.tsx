@@ -33,7 +33,7 @@ export default function VideoModal({ isOpen, onClose, onOpenQuote }: VideoModalP
     {
       title: "1. Sunlight Harvest",
       time: "0:25",
-      desc: "Solar PV panels installed on your rooftop absorb abundant solar irradiation. Our Tier-1 monocrystalline cells convert photon particles into clean Direct Current (DC) power.",
+      desc: "Solar PV panels installed on your rooftop absorb abundant solar irradiation. Our Tier 1 monocrystalline cells convert photon particles into clean Direct Current (DC) power.",
       stat: "Up to 22.8% Conversion Efficiency",
     },
     {
@@ -49,9 +49,9 @@ export default function VideoModal({ isOpen, onClose, onOpenQuote }: VideoModalP
       stat: "Instant Daytime Bill Neutralization",
     },
     {
-      title: "4. Smart Net-Metering Export",
+      title: "4. Smart Net Metering Export",
       time: "1:50",
-      desc: "Any surplus electricity generated is seamlessly exported into the utility grid. Your bi-directional net-meter spins backwards, accumulating financial credits.",
+      desc: "Any surplus electricity generated is seamlessly exported into the utility grid. Your bidirectional net meter records exports accurately, accumulating financial credits.",
       stat: "Zero Energy Wastage",
     },
     {
@@ -89,7 +89,7 @@ export default function VideoModal({ isOpen, onClose, onOpenQuote }: VideoModalP
                 How Solar Energy Works
               </h3>
               <p className="text-[11px] sm:text-xs text-[#58758E] truncate">
-                2-Minute Visual Engineering Walkthrough
+                2 Minute Visual Engineering Walkthrough
               </p>
             </div>
           </div>

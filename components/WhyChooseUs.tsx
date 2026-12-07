@@ -10,7 +10,7 @@ export default function WhyChooseUs() {
       number: "01",
       title: "Energy Cost Savings",
       tagline: "Up to 90% Bill Reduction",
-      desc: "Harness the power of bi-directional net metering. Any excess solar units your panels generate during sunny daylight hours are credited back to your electricity utility account.",
+      desc: "Harness the power of bidirectional net metering. Any excess solar units your panels generate during sunny daylight hours are credited back to your electricity utility account.",
       points: [
         "Shield your household or enterprise against rising electricity utility tariffs",
         "Fast return on investment typically within 3 to 4 years",
@@ -20,8 +20,8 @@ export default function WhyChooseUs() {
     {
       number: "02",
       title: "Quality Installation",
-      tagline: "Certified Wind & Water-Tight",
-      desc: "We prioritize structural integrity and roof longevity above all. All railings are manufactured using anodized aluminium and hot-dip galvanized SS304 fasteners.",
+      tagline: "Certified Windproof & Watertight",
+      desc: "We prioritize structural integrity and roof longevity above all. All railings are manufactured using anodized aluminium and marine grade SS304 fasteners.",
       points: [
         "Zero roof leakage guarantee with proprietary EPDM rubber flashing",
         "Engineered to withstand tropical monsoon winds up to 160 km/h",
@@ -36,14 +36,14 @@ export default function WhyChooseUs() {
       points: [
         "Dedicated hotline and WhatsApp support for quick queries",
         "Scheduled preventive maintenance and module cleaning guidance",
-        "Prompt on-site technician dispatch within 24–48 hours",
+        "Prompt technician dispatch within 24 to 48 hours",
       ],
     },
     {
       number: "04",
       title: "Sustainable Energy",
-      tagline: "Clean, Carbon-Zero Footprint",
-      desc: "Every kilowatt-hour of solar energy your rooftop generates directly replaces fossil fuel combustion, significantly shrinking your carbon footprint.",
+      tagline: "Clean, Zero Carbon Footprint",
+      desc: "Every unit (kWh) of solar energy your rooftop generates directly replaces fossil fuel combustion, significantly shrinking your carbon footprint.",
       points: [
         "A standard 5kW residential system saves over 150 metric tons of CO2",
         "Equivalent to planting more than 2,400 mature trees over 25 years",
@@ -75,8 +75,8 @@ export default function WhyChooseUs() {
             Why Choose Kochuvila Solars
           </h2>
           <p className="text-[14.5px] sm:text-[16px] text-[#4A657D] mt-2.5 sm:mt-3">
-            Engineered precision, authentic solar equipment, and customer-first care from site
-            survey through the 25-year lifespan of your installation.
+            Engineered precision, authentic solar equipment, and dedicated care from site
+            survey through the 25 year lifespan of your installation.
           </p>
         </div>
 

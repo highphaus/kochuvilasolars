@@ -12,7 +12,7 @@ export default function SolarHighlightBanner() {
             {/* Left Content Column */}
             <div className="p-6 sm:p-10 md:p-12 lg:p-14 lg:col-span-6 z-10 flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#E6F1FC] text-[#0F67B1] text-[11px] sm:text-[12px] font-bold uppercase tracking-wider mb-3.5 sm:mb-4 w-fit">
-                <span>Next-Gen Photovoltaic Technology</span>
+                <span>Next Generation Photovoltaic Technology</span>
               </div>
 
               <h3 className="font-display text-xl xs:text-2xl sm:text-3xl font-extrabold text-[#0C233C] tracking-tight leading-tight mb-3.5 sm:mb-4">
@@ -20,8 +20,8 @@ export default function SolarHighlightBanner() {
               </h3>
 
               <p className="text-[14px] sm:text-[15px] text-[#4A657D] leading-relaxed mb-6 sm:mb-8">
-                Every panel installed by Kochuvila Solars features dual-glass anti-reflective coating,
-                high temperature coefficient resilience, and micro-crack prevention, ensuring uninterrupted
+                Every panel installed by Kochuvila Solars features dual glass solar protection,
+                high temperature resilience, and anti crack durability, ensuring uninterrupted
                 clean power for decades.
               </p>
 
@@ -38,7 +38,7 @@ export default function SolarHighlightBanner() {
                   <div className="w-2 h-2 rounded-full bg-[#168052] shrink-0 mt-1.5" />
                   <div>
                     <div className="text-xs sm:text-sm font-bold text-[#0C233C]">Zero Shadow Losses</div>
-                    <div className="text-[11px] sm:text-xs text-[#4A657D]">Half-cut cell design</div>
+                    <div className="text-[11px] sm:text-xs text-[#4A657D]">Half cut cell design</div>
                   </div>
                 </div>
 
@@ -53,8 +53,8 @@ export default function SolarHighlightBanner() {
                 <div className="flex items-start gap-2.5">
                   <div className="w-2 h-2 rounded-full bg-[#168052] shrink-0 mt-1.5" />
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-[#0C233C]">Smart Micro-Inverters</div>
-                    <div className="text-[11px] sm:text-xs text-[#4A657D]">Panel-level MPPT</div>
+                    <div className="text-xs sm:text-sm font-bold text-[#0C233C]">Smart Micro Inverters</div>
+                    <div className="text-[11px] sm:text-xs text-[#4A657D]">Panel level MPPT</div>
                   </div>
                 </div>
               </div>

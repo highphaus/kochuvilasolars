@@ -7,7 +7,7 @@ export const CONTACT_INFO = {
   secondaryPhoneTel: "+919745911141",
   email: "kochuvilasolars@gmail.com",
   addressStreet: "Pangode, Thiruvananthapuram",
-  addressStatePin: "Keralam – 695609",
+  addressStatePin: "Keralam 695609",
   fullAddress: "Kochuvila Solars, Pangode, Thiruvananthapuram, Keralam 695609",
   mapsUrl: "https://maps.google.com/?q=Kochuvila+Solars,+Pangode,+Thiruvananthapuram,+Kerala+695609",
 } as const;

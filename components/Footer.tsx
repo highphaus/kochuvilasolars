@@ -28,14 +28,14 @@ export default function Footer({ onOpenQuote }: FooterProps) {
             <div className="space-y-3 max-w-sm">
               <Logo variant="light" />
               <p className="text-xs sm:text-sm text-[#D6EAF8]/80 leading-relaxed">
-                Durable, high-efficiency solar energy systems for homes, commercial campuses, and
+                Durable, high efficiency solar energy systems for homes, commercial campuses, and
                 industries across Kerala.
               </p>
             </div>
 
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs text-[#E8F3EC] bg-white/6 border border-white/10 px-3 py-2 rounded-xl w-fit shrink-0">
               <ShieldCheck className="w-4 h-4 text-[#34815B] shrink-0" />
-              <span>Govt. Empaneled • Tier-1 PV</span>
+              <span>Govt. Empaneled • Tier 1 Solar PV</span>
             </div>
           </div>
 
@@ -101,7 +101,7 @@ export default function Footer({ onOpenQuote }: FooterProps) {
               </li>
               <li>
                 <a href="#services" className="hover:text-white transition-colors py-1 inline-block">
-                  Net-Metering & Subsidies
+                  Net Metering & Subsidies
                 </a>
               </li>
             </ul>
