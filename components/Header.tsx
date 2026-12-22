@@ -18,14 +18,14 @@ export default function Header({ onOpenQuote }: HeaderProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      const heroEl = document.getElementById("hero");
+      const scrollTop =
+        window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const threshold = heroEl ? Math.max(180, Math.min(440, heroEl.offsetHeight * 0.45)) : 300;
+      setIsScrolled(scrollTop >= threshold);
 
       // Track active section for nav indicator
-      const sections = ["hero", "about", "services", "portfolio", "contact"];
+      const sections = ["hero", "about", "services", "portfolio", "calculator", "contact"];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -38,8 +38,13 @@ export default function Header({ onOpenQuote }: HeaderProps) {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("scroll", handleScroll, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("scroll", handleScroll, { capture: true });
+    };
   }, []);
 
   const navLinks = [
@@ -47,15 +52,16 @@ export default function Header({ onOpenQuote }: HeaderProps) {
     { label: "About", href: "#about", id: "about" },
     { label: "Services", href: "#services", id: "services" },
     { label: "Projects", href: "#portfolio", id: "portfolio" },
+    { label: "Calculator", href: "#calculator", id: "calculator" },
     { label: "Contact", href: "#contact", id: "contact" },
   ];
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? "bg-white/90 backdrop-blur-xl border-b border-[#D8E7F3]/80 py-2.5 sm:py-3 shadow-[0_4px_24px_rgba(12,35,60,0.06)]"
+            ? "bg-white/95 backdrop-blur-xl border-b border-[#D8E7F3]/80 py-2.5 sm:py-3 shadow-[0_4px_24px_rgba(12,35,60,0.08)]"
             : "bg-transparent py-3.5 sm:py-5"
         }`}
       >
@@ -67,7 +73,12 @@ export default function Header({ onOpenQuote }: HeaderProps) {
             </div>
 
             {/* Center: Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8 text-[14px] xl:text-[14.5px] font-medium text-[#4A657D]" aria-label="Primary navigation">
+            <nav
+              className={`hidden lg:flex items-center space-x-6 xl:space-x-8 text-[14px] xl:text-[14.5px] font-semibold transition-colors ${
+                isScrolled ? "text-[#4A657D]" : "text-[#0C233C]/90"
+              }`}
+              aria-label="Primary navigation"
+            >
               {navLinks.map((item) => {
                 const isActive = activeSection === item.id;
                 return (

@@ -6,22 +6,25 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import SolarHighlightBanner from "@/components/SolarHighlightBanner";
 import Portfolio from "@/components/Portfolio";
+import SolarCalculator, { type SolarEstimateDetails } from "@/components/SolarCalculator";
 import About from "@/components/About";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
 import BookingBanner from "@/components/BookingBanner";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import VideoModal from "@/components/VideoModal";
 import QuoteModal from "@/components/QuoteModal";
 
 export default function HomePage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [presetService, setPresetService] = useState<string | undefined>(undefined);
   const [initialContactData, setInitialContactData] = useState<{
     serviceTitle?: string;
     projectName?: string;
+    units?: number;
+    billingCycle?: "monthly" | "bimonthly";
+    currentCharge?: number;
+    reducedCharge?: number;
     bill?: number;
     kw?: number;
     savings?: number;
@@ -43,16 +46,31 @@ export default function HomePage() {
     }
   };
 
+  // Handler when clicking "Get Quote for X kW" from SolarCalculator
+  const handleCalculatorQuote = (details: SolarEstimateDetails) => {
+    setInitialContactData({
+      units: details.units,
+      billingCycle: details.billingCycle,
+      currentCharge: details.currentCharge,
+      reducedCharge: details.reducedCharge,
+      bill: details.billingCycle === "bimonthly" ? Math.round(details.currentCharge / 2) : details.currentCharge,
+      kw: details.kw,
+      savings: details.savings,
+      type: details.type,
+    });
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <main className="min-h-screen flex flex-col bg-[#F5F9FD] text-[#0C233C] selection:bg-[#0F67B1] selection:text-white w-full overflow-x-hidden">
       {/* Navigation Header */}
       <Header onOpenQuote={() => handleOpenQuote()} />
 
-      {/* Hero Section matching reference image */}
-      <Hero
-        onOpenQuote={() => handleOpenQuote()}
-        onOpenVideo={() => setIsVideoModalOpen(true)}
-      />
+      {/* Hero Section */}
+      <Hero onOpenQuote={() => handleOpenQuote()} />
 
       {/* Solar Solutions Section matching reference image */}
       <Services onOpenQuote={handleOpenQuote} />
@@ -62,6 +80,9 @@ export default function HomePage() {
 
       {/* Solar Portfolio & Project Showcase */}
       <Portfolio onOpenQuote={handlePortfolioQuote} />
+
+      {/* Electricity Unit & Cost Reduction Calculator */}
+      <SolarCalculator onOpenQuoteWithEstimate={handleCalculatorQuote} />
 
       {/* About Kochuvila Solars */}
       <About onOpenQuote={() => handleOpenQuote()} />
@@ -86,12 +107,6 @@ export default function HomePage() {
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
         presetService={presetService}
-      />
-
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={() => setIsVideoModalOpen(false)}
-        onOpenQuote={() => handleOpenQuote()}
       />
     </main>
   );

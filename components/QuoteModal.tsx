@@ -140,7 +140,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Thomas Mathew"
+                placeholder="Your full name"
                 className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] outline-none text-base sm:text-xs text-[#163B5C] bg-[#F0F8FF]/30"
               />
             </div>
@@ -169,7 +169,7 @@ export default function QuoteModal({ isOpen, onClose, presetService }: QuoteModa
                   required
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  placeholder="e.g. Trivandrum"
+                  placeholder="Trivandrum"
                   className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] outline-none text-base sm:text-xs text-[#163B5C] bg-[#F0F8FF]/30"
                 />
               </div>

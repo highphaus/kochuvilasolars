@@ -38,6 +38,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenQuote }: MobileMenuP
     { label: "About", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Portfolio Projects", href: "#portfolio" },
+    { label: "Unit Calculator", href: "#calculator" },
     { label: "Why Choose Us", href: "#why-us" },
     { label: "Contact & Enquiry", href: "#contact" },
   ];

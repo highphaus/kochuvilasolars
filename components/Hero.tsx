@@ -2,142 +2,86 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, MessageSquare } from "lucide-react";
+import { DEFAULT_WHATSAPP_URL } from "@/lib/whatsapp";
 
 interface HeroProps {
   onOpenQuote: () => void;
-  onOpenVideo: () => void;
 }
 
-export default function Hero({ onOpenQuote, onOpenVideo }: HeroProps) {
+export default function Hero({ onOpenQuote }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative lg:min-h-[88vh] flex flex-col justify-between overflow-hidden bg-gradient-to-b from-[#F5F9FD] via-[#EBF4FC]/60 to-[#F5F9FD] pt-4 sm:pt-6 lg:pt-8 pb-12 sm:pb-16"
+      className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden bg-[#CBE4FA] px-4 sm:px-6 lg:px-8 pt-24 pb-7 xs:pb-9 sm:pb-11 lg:pb-12"
     >
-      {/* Ambient sky & warm solar glows */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[#0F67B1]/10 blur-3xl" />
-        <div className="absolute top-12 right-0 w-[440px] h-[440px] rounded-full bg-[#F59E0B]/10 blur-3xl" />
+      {/* Full-Bleed Hero Background Photography using your new desktop & mobile images */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <Image
+          src="/solar hero image/mobile perfect.png"
+          alt="Elevated bifacial solar panel array installed on a modern Kerala residence"
+          fill
+          priority
+          loading="eager"
+          sizes="100vw"
+          className="sm:hidden object-cover object-center"
+        />
+
+        <Image
+          src="/solar hero image/desktoplaptop.png"
+          alt="Elevated bifacial solar panel array installed on a modern Kerala residence"
+          fill
+          priority
+          loading="eager"
+          sizes="100vw"
+          className="hidden sm:block object-cover object-center"
+        />
+
+        {/* Targeted bottom ground gradient only (keeps sky, solar roof & upper villa 100% crisp and untouched) */}
+        <div className="absolute inset-x-0 bottom-0 h-[56%] sm:h-[48%] lg:h-[44%] bg-gradient-to-t from-[#071728]/95 via-[#071728]/65 via-58% to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 sm:gap-y-8 lg:gap-x-10 lg:gap-y-6 items-center">
-          {/* Block 1: Eyebrow & Main Headline (stays first on mobile & top-left on desktop) */}
-          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end flex flex-col justify-end text-left pt-2 lg:pt-0">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/90 border border-[#D8E7F3] shadow-2xs w-fit mb-4 sm:mb-5">
-              <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
-              <span className="text-[10.5px] xs:text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#0F2E4D] uppercase">
-                Clean Energy • Brighter Tomorrow
-              </span>
-            </div>
+      {/* Foreground Copy & CTAs — transparent background directly over Hero photo */}
+      <div className="max-w-7xl mx-auto w-full z-10 mt-auto">
+        <div className="max-w-xl text-left">
+          <div
+            className="w-12 sm:w-14 h-1.5 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#38BDF8] to-[#0F67B1] mb-3 sm:mb-3.5 shadow-sm"
+            aria-hidden="true"
+          />
 
-            {/* Headline */}
-            <h1 className="font-display text-[30px] xs:text-4xl sm:text-5xl lg:text-[62px] xl:text-[64px] font-extrabold text-[#0C233C] tracking-[-0.03em] leading-[1.08]">
-              Sunlight Today.
-              <br />
-              <span className="bg-gradient-to-r from-[#0F67B1] via-[#1D74C2] to-[#0EA5E9] bg-clip-text text-transparent">
-                Savings
-              </span>{" "}
-              Tomorrow.
-            </h1>
-          </div>
+          <h1 className="font-display text-[32px] xs:text-[38px] sm:text-5xl lg:text-[52px] xl:text-[58px] font-extrabold text-white tracking-[-0.03em] leading-[1.06] mb-2.5 sm:mb-3.5 drop-shadow-[0_2px_12px_rgba(7,23,40,0.5)]">
+            Sunlight Today
+            <br />
+            <span className="text-[#38BDF8]">Savings</span> Tomorrow
+          </h1>
 
-          {/* Block 2: Hero Visual — positioned right under "Sunlight Today. Savings Tomorrow." on mobile/tablet, and right column on desktop */}
-          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-center relative pt-8 sm:pt-9 lg:pt-0">
-            {/* Handwritten cursive accent top right */}
-            <div className="absolute top-0 sm:-top-1 lg:-top-8 right-2 sm:right-6 lg:right-8 z-20 pointer-events-none transform rotate-[-8deg] select-none scale-80 xs:scale-85 sm:scale-100 origin-top-right">
-              <span className="font-handwriting text-xl xs:text-2xl sm:text-3xl text-[#2878B5]/90 tracking-wide font-semibold drop-shadow-xs leading-tight block">
-                Clean Energy
-                <br />
-                <span className="pl-3">for a Greener</span>
-                <br />
-                <span className="pl-6">Tomorrow</span>
-              </span>
-            </div>
+          <p className="text-[13.5px] xs:text-[14.5px] sm:text-[16px] lg:text-[17px] leading-relaxed text-[#EBF4FC] max-w-lg mb-5 sm:mb-6 font-normal drop-shadow-[0_1px_8px_rgba(7,23,40,0.5)]">
+            Kochuvila Solars provides reliable, high efficiency solar solutions for homes and
+            businesses, delivering clean energy for a smarter, greener future.
+          </p>
 
-            {/* Architectural Solar Image Showcase Container */}
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3] rounded-2xl lg:rounded-3xl overflow-hidden shadow-xl border border-[#D8E7F3]/80 bg-[#0C233C] group">
-              <Image
-                src="/hero-kerala-solar.jpg"
-                alt="High-efficiency monocrystalline solar panels installed on a modern Kerala home"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
-              />
+          {/* Dual Horizontal CTA Buttons across all screen sizes */}
+          <div className="flex flex-row items-center gap-2 xs:gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={onOpenQuote}
+              className="inline-flex items-center justify-center gap-1.5 xs:gap-2 px-3.5 xs:px-4.5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#0F67B1] to-[#1D84DB] hover:from-[#1D74C2] hover:to-[#2993EC] text-white text-[11.5px] xs:text-[13px] sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 shadow-[0_12px_28px_-6px_rgba(14,165,233,0.55)] transform hover:-translate-y-0.5 active:scale-95 group cursor-pointer min-h-[44px] sm:min-h-[48px] shrink-0"
+            >
+              <span>Get a Free Quote</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1 shrink-0" />
+            </button>
 
-              {/* Subtle gentle gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C233C]/20 via-transparent to-transparent pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Block 3: Supporting Copy, CTAs & Value Badges — follows hero image on mobile/tablet, bottom-left on desktop */}
-          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex flex-col justify-start text-left">
-            {/* Supporting Copy */}
-            <p className="text-[15px] sm:text-[17px] leading-relaxed text-[#4A657D] max-w-xl mb-6 sm:mb-8 font-normal">
-              Kochuvila Solars provides reliable, high efficiency solar solutions for homes and
-              businesses. Clean energy for a smarter, greener future.
-            </p>
-
-            {/* Actions: Get a Free Quote + Watch How It Works — horizontal across all screen sizes */}
-            <div className="flex flex-row items-center gap-2 xs:gap-3.5 sm:gap-6 mb-7 sm:mb-9">
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="inline-flex items-center justify-center gap-1.5 xs:gap-2 px-3 xs:px-4.5 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-gradient-to-r from-[#0F5298] to-[#1D74C2] hover:from-[#0C427B] hover:to-[#155FA0] text-white text-[11.5px] xs:text-[13px] sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 shadow-[0_10px_25px_-8px_rgba(15,103,177,0.55)] hover:shadow-[0_14px_30px_-8px_rgba(15,103,177,0.65)] transform active:scale-95 group cursor-pointer min-h-[44px] sm:min-h-[48px] shrink-0"
-              >
-                <span>Get a Free Quote</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1 shrink-0" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenVideo}
-                className="inline-flex items-center gap-1.5 xs:gap-2.5 sm:gap-3 text-left group cursor-pointer focus:outline-none min-h-[44px] shrink-0"
-              >
-                <div className="w-8 h-8 xs:w-9 xs:h-9 sm:w-11 sm:h-11 rounded-full border border-[#D8E7F3] bg-white group-hover:border-[#0F67B1] group-hover:bg-[#E6F1FC] flex items-center justify-center transition-all shadow-xs shrink-0">
-                  <Play className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-4 sm:h-4 text-[#0F67B1] fill-[#0F67B1] translate-x-0.5" />
-                </div>
-                <div>
-                  <div className="text-[11px] xs:text-[12px] sm:text-[14px] font-semibold text-[#0C233C] group-hover:text-[#0F67B1] transition-colors leading-tight whitespace-nowrap">
-                    Watch How It Works
-                  </div>
-                  <div className="text-[10px] xs:text-[11px] sm:text-[12px] text-[#4A657D] whitespace-nowrap">2 min video</div>
-                </div>
-              </button>
-            </div>
-
-            {/* Supporting Mini Value Badges */}
-            <div className="flex flex-wrap sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3 pt-5 border-t border-[#D8E7F3]/80 max-w-xl">
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 border border-[#D8E7F3]/80 shadow-2xs whitespace-nowrap">
-                <span className="w-2 h-2 rounded-full bg-[#168052] shrink-0" />
-                <span className="text-[12px] font-semibold text-[#0C233C]">Lower Power Bills</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 border border-[#D8E7F3]/80 shadow-2xs whitespace-nowrap">
-                <span className="w-2 h-2 rounded-full bg-[#F59E0B] shrink-0" />
-                <span className="text-[12px] font-semibold text-[#0C233C]">Clean Solar Energy</span>
-              </div>
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/80 border border-[#D8E7F3]/80 shadow-2xs whitespace-nowrap">
-                <span className="w-2 h-2 rounded-full bg-[#0F67B1] shrink-0" />
-                <span className="text-[12px] font-semibold text-[#0C233C]">25 Year Warranty</span>
-              </div>
-            </div>
+            <a
+              href={DEFAULT_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 xs:gap-2 px-3.5 xs:px-4.5 sm:px-6 py-2.5 sm:py-3.5 rounded-full bg-[#168052] hover:bg-[#126641] text-white border border-white/25 text-[11.5px] xs:text-[13px] sm:text-[15px] font-semibold whitespace-nowrap transition-all duration-200 shadow-md transform hover:-translate-y-0.5 active:scale-95 min-h-[44px] sm:min-h-[48px] shrink-0"
+            >
+              <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>WhatsApp Enquiry</span>
+            </a>
           </div>
         </div>
-      </div>
-
-      {/* Scroll Down Indicator matching reference image */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-10 hidden sm:flex items-center gap-3">
-        <div className="w-[1.5px] h-9 bg-[#2878B5]" />
-        <a
-          href="#services"
-          className="text-[11px] font-bold tracking-[0.2em] text-[#58758E] hover:text-[#2878B5] transition-colors flex items-center gap-1 uppercase"
-        >
-          <span>SCROLL</span>
-          <span>↓</span>
-        </a>
       </div>
     </section>
   );

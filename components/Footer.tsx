@@ -35,7 +35,7 @@ export default function Footer({ onOpenQuote }: FooterProps) {
 
             <div className="inline-flex items-center gap-2 text-[11px] sm:text-xs text-[#E8F3EC] bg-white/6 border border-white/10 px-3 py-2 rounded-xl w-fit shrink-0">
               <ShieldCheck className="w-4 h-4 text-[#34815B] shrink-0" />
-              <span>Govt. Empaneled • Tier 1 Solar PV</span>
+              <span>Government Empaneled & Tier 1 Solar PV</span>
             </div>
           </div>
 
@@ -63,6 +63,11 @@ export default function Footer({ onOpenQuote }: FooterProps) {
               <li>
                 <a href="#portfolio" className="hover:text-white transition-colors py-1 inline-block">
                   Projects
+                </a>
+              </li>
+              <li>
+                <a href="#calculator" className="hover:text-white transition-colors py-1 inline-block">
+                  Unit Calculator
                 </a>
               </li>
               <li>
@@ -165,7 +170,7 @@ export default function Footer({ onOpenQuote }: FooterProps) {
 
         {/* Bottom Bar: Horizontal layout across viewports */}
         <div className="pt-5 sm:pt-6 flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] sm:text-xs text-[#D6EAF8]/60">
-          <p className="whitespace-nowrap">© 2026 Kochuvila Solars. All rights reserved.</p>
+          <p className="whitespace-nowrap">© 2026 Kochuvila Solars | All rights reserved</p>
           <div className="flex flex-row items-center gap-4 sm:gap-6">
             <a href="#hero" className="hover:text-white transition-colors py-1 whitespace-nowrap">
               Privacy

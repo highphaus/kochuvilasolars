@@ -21,7 +21,7 @@ const servicesData: ServiceItem[] = [
     id: "residential",
     number: "01",
     title: "Residential Solar",
-    shortDesc: "Power your home with clean, renewable energy.",
+    shortDesc: "Power your home with clean, renewable energy",
     fullDesc:
       "Engineered for modern villas and residential bungalows. Enjoy up to 90% savings on domestic electricity bills with smart net metering and sleek monocrystalline panels that elevate your home's architecture.",
     features: [
@@ -38,7 +38,7 @@ const servicesData: ServiceItem[] = [
     id: "commercial",
     number: "02",
     title: "Commercial Solar",
-    shortDesc: "Reduce operational costs and increase sustainability.",
+    shortDesc: "Reduce operational costs and increase sustainability",
     fullDesc:
       "Transform idle rooftop space into a profitable clean power asset. Our commercial rooftop installations deliver rapid payback, accelerated depreciation tax benefits, and stable predictable energy costs for businesses.",
     features: [
@@ -55,7 +55,7 @@ const servicesData: ServiceItem[] = [
     id: "industrial",
     number: "03",
     title: "Industrial Solar",
-    shortDesc: "Power your business for a brighter future.",
+    shortDesc: "Power your business for a brighter future",
     fullDesc:
       "High capacity solar infrastructure designed to withstand demanding industrial loads. Engineered for warehouses, manufacturing units, cold storage facilities, and processing plants with heavy daytime power demands.",
     features: [
@@ -72,7 +72,7 @@ const servicesData: ServiceItem[] = [
     id: "water-heating",
     number: "04",
     title: "Solar Water Heating",
-    shortDesc: "Hot water, naturally.",
+    shortDesc: "Hot water, naturally",
     fullDesc:
       "Pure solar hot water solutions utilizing advanced evacuated tube collector (ETC) technology and food grade stainless steel storage tanks. Perfect for domestic use, hospitality, hostels, and hospitals.",
     features: [
@@ -99,7 +99,7 @@ const highlightPillars = [
     desc: "Tier 1 photovoltaic modules designed to deliver over 85% generation capacity even after a quarter of a century.",
   },
   {
-    eyebrow: "Govt. Subsidies & Approvals",
+    eyebrow: "Government Subsidies & Approvals",
     eyebrowColor: "text-[#34815B]",
     title: "Seamless Net Metering",
     desc: "We handle the entire DISCOM application, inspection documentation, meter replacement, and MNRE subsidy disbursement.",

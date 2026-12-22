@@ -18,10 +18,24 @@ import { buildWhatsAppEnquiryUrl, CONTACT_INFO, DEFAULT_WHATSAPP_URL } from "@/l
 interface InitialQuoteData {
   serviceTitle?: string;
   projectName?: string;
+  units?: number;
+  billingCycle?: "monthly" | "bimonthly";
+  currentCharge?: number;
+  reducedCharge?: number;
   bill?: number;
   kw?: number;
   savings?: number;
   type?: string;
+}
+
+function mapBillToSelectOption(monthlyBill?: number): string {
+  if (!monthlyBill) return "₹5,000 to ₹10,000";
+  if (monthlyBill < 3000) return "Under ₹3,000";
+  if (monthlyBill <= 6000) return "₹3,000 to ₹6,000";
+  if (monthlyBill <= 12000) return "₹6,000 to ₹12,000";
+  if (monthlyBill <= 25000) return "₹12,000 to ₹25,000";
+  if (monthlyBill <= 75000) return "₹25,000 to ₹75,000";
+  return "Over ₹75,000 (Commercial/HT)";
 }
 
 interface ContactProps {
@@ -53,12 +67,14 @@ export default function Contact({ initialData }: ContactProps) {
     if (initialData) {
       setFormData((prev) => ({
         ...prev,
-        serviceType: initialData.serviceTitle || (initialData.type === "commercial" ? "Commercial Solar" : "Residential Solar"),
-        monthlyBill: initialData.bill ? `₹${initialData.bill.toLocaleString("en-IN")}` : prev.monthlyBill,
+        serviceType:
+          initialData.serviceTitle ||
+          (initialData.type === "commercial" ? "Commercial Solar" : "Residential Solar"),
+        monthlyBill: initialData.bill ? mapBillToSelectOption(initialData.bill) : prev.monthlyBill,
         message: initialData.projectName
-          ? `I am interested in an installation similar to your project: ${initialData.projectName}.`
+          ? `I am interested in an installation similar to your project: ${initialData.projectName}`
           : initialData.kw
-          ? `Estimated system size: ${initialData.kw} kWp with estimated savings of ₹${initialData.savings?.toLocaleString("en-IN")}/month. Please provide a detailed site assessment.`
+          ? `${initialData.units ? `Usage: ${initialData.units.toLocaleString("en-IN")} units (${initialData.billingCycle === "bimonthly" ? "2 months" : "monthly"}), ` : ""}Current electricity charge: ₹${(initialData.currentCharge ?? initialData.bill)?.toLocaleString("en-IN")}, Recommended system: ${initialData.kw} kW, Estimated monthly savings: ₹${initialData.savings?.toLocaleString("en-IN")}. Please share a detailed quote`
           : prev.message,
       }));
     }
@@ -365,7 +381,7 @@ export default function Contact({ initialData }: ContactProps) {
                         required
                         value={formData.location}
                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        placeholder="e.g. Trivandrum / Kollam"
+                        placeholder="Trivandrum or Kollam"
                         className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border border-[#D8E7F3] focus:border-[#2878B5] focus:ring-2 focus:ring-[#2878B5]/20 outline-none text-base sm:text-sm text-[#163B5C] transition-all bg-[#F0F8FF]/30 min-h-[44px]"
                       />
                     </div>
@@ -453,7 +469,7 @@ export default function Contact({ initialData }: ContactProps) {
 
                   <div className="flex items-center justify-center gap-2 text-[11px] sm:text-xs text-[#58758E] pt-1 text-center">
                     <Shield className="w-3.5 h-3.5 text-[#34815B] shrink-0" />
-                    <span>Direct WhatsApp chat with our Kerala solar team. Zero spam guaranteed.</span>
+                    <span>Direct WhatsApp chat with our Kerala solar team with zero spam guaranteed</span>
                   </div>
                 </form>
               )}

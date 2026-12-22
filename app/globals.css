@@ -98,14 +98,25 @@ p {
   letter-spacing: 0.02em;
 }
 
-/* Hero organic curve swoosh */
-.hero-curve-mask {
-  clip-path: ellipse(120% 100% at 85% 50%);
+/* Hero sunlit horizon animations */
+@keyframes solarPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.96;
+  }
 }
 
-@media (max-width: 1024px) {
-  .hero-curve-mask {
-    clip-path: none;
+.animate-solar-pulse {
+  animation: solarPulse 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-solar-pulse {
+    animation: none;
   }
 }
 

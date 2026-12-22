@@ -330,9 +330,8 @@ export default function Portfolio({ onOpenQuote }: PortfolioProps) {
 
               {/* Card Body */}
               <div className="p-4 sm:p-6 flex flex-col flex-grow">
-                <div className="flex items-center gap-2 text-xs text-[#4A657D] mb-2">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#4A657D] mb-2">
                   <span className="font-medium text-[#0F67B1]">{project.categoryLabel}</span>
-                  <span className="text-[#D8E7F3]">•</span>
                   <span>Commissioned {project.year}</span>
                 </div>
 
